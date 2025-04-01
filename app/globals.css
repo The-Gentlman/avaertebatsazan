@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Define the font face for all weights */
+@font-face {
+    font-family: "Samim";
+    src: url("/fonts/samim/Samim.woff2") format("woff2"),
+        url("/fonts/samim/Samim.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Samim";
+    src: url("/fonts/samim/Samim-Bold.woff2") format("woff2"),
+        url("/fonts/samim/Samim-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Samim";
+    src: url("/fonts/samim/Samim-Medium.woff2") format("woff2"),
+        url("/fonts/samim/Samim-Medium.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Samim-FD";
+    src: url("/fonts/samim/Farsi-Digits/Samim-FD.woff2") format("woff2"),
+        url("/fonts/samim/Farsi-Digits/Samim-FD.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Samim-FD";
+    src: url("/fonts/samim/Farsi-Digits/Samim-Bold-FD.woff2") format("woff2"),
+        url("/fonts/samim/Farsi-Digits/Samim-Bold-FD.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Samim-FD";
+    src: url("/fonts/samim/Farsi-Digits/Samim-Medium-FD.woff2") format("woff2"),
+        url("/fonts/samim/Farsi-Digits/Samim-Medium-FD.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+}
+
+:root {
+    --background: #ffffff;
+    --foreground: #c1c1c1;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #ffffff;
+        --foreground: #c1c1c1;
+    }
+}
+
+body {
+    color: var(--foreground);
+    background: var(--background);
+    direction: rtl;
+}
