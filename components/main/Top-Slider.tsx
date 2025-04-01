@@ -65,9 +65,8 @@ const TopSlider = () => {
             {slides.map((slide, index) => (
                 <div
                     key={index}
-                    className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${
-                        index === currentIndex ? "opacity-100" : "opacity-0"
-                    }`}
+                    className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${index === currentIndex ? "opacity-100" : "opacity-0"
+                        }`}
                 >
                     <div className="relative h-full w-full">
                         {loadingStates[index] && (
@@ -78,26 +77,26 @@ const TopSlider = () => {
                         <Image
                             src={slide.image}
                             alt={slide.title}
-                            fill
+                            layout="fill"
+                            objectFit="cover"
+                            objectPosition="center"
                             onLoad={() => handleImageLoad(index)}
                         />
                         <div className="absolute inset-0 bg-black/50" />
                         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
                             <h1
-                                className={`mb-4 transform text-5xl font-bold text-white transition-all duration-700 ${
-                                    index === currentIndex
-                                        ? "translate-y-0 opacity-100"
-                                        : "-translate-y-4 opacity-0"
-                                }`}
+                                className={`mb-4 transform text-5xl font-bold text-white transition-all duration-700 ${index === currentIndex
+                                    ? "translate-y-0 opacity-100"
+                                    : "-translate-y-4 opacity-0"
+                                    }`}
                             >
                                 {slide.title}
                             </h1>
                             <p
-                                className={`transform text-xl text-white transition-all delay-200 duration-700 ${
-                                    index === currentIndex
-                                        ? "translate-y-0 opacity-100"
-                                        : "translate-y-4 opacity-0"
-                                }`}
+                                className={`transform text-xl text-white transition-all delay-200 duration-700 ${index === currentIndex
+                                    ? "translate-y-0 opacity-100"
+                                    : "translate-y-4 opacity-0"
+                                    }`}
                             >
                                 {slide.description}
                             </p>
@@ -110,11 +109,10 @@ const TopSlider = () => {
                     <button
                         key={index}
                         onClick={() => setCurrentIndex(index)}
-                        className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                            index === currentIndex
-                                ? "bg-white w-4"
-                                : "bg-white/50"
-                        }`}
+                        className={`h-2 w-2 rounded-full transition-all duration-300 ${index === currentIndex
+                            ? "bg-white w-4"
+                            : "bg-white/50"
+                            }`}
                         aria-label={`Go to slide ${index + 1}`}
                     />
                 ))}

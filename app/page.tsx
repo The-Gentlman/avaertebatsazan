@@ -31,6 +31,8 @@ export default async function Home() {
                 alt="Walkie Talkie"
                 width={100000}
                 height={200000}
+                objectFit="cover"
+                objectPosition="right"
                 className="w-full h-1/2"
             />
             <LogoCarousel />

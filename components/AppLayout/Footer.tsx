@@ -140,13 +140,13 @@ const Footer: React.FC = () => {
                     </Title>
                     <Row gutter={[16, 16]} justify="center" className="gap-4">
                         {licenses.map((license, index) => (
-                            <Col key={index} xs={8} md={6}>
+                            <Col key={index} xs={6} md={6}>
                                 <Image
                                     src={license.src}
                                     alt={license.alt}
-                                    width={750}
-                                    height={750}
-                                    className="h-20 w-auto rounded-lg"
+                                    width={500}
+                                    height={500}
+                                    className="h-20 w-auto rounded-full"
                                 />
                             </Col>
                         ))}

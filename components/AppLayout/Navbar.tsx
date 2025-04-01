@@ -72,7 +72,7 @@ const NavModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             >
                                 <div className="w-full">
                                     <div className="py-3 px-2 flex justify-between items-center my-2">
-                                        <h1 className="font-semibold">{link.parent}</h1>
+                                        <h1 className="font-normal">{link.parent}</h1>
                                         {link.link ? null : (
                                             <svg
                                                 fill="none"
@@ -113,15 +113,16 @@ const NavModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                     stroke="black"
                                 ></path>
                             </svg>
-                            <p className="text-indigo-500 font-semibold">Back</p>
+                            <p className="text-indigo-500 font-normal">بازگشت</p>
                         </button>
-                        <h1 className="text-md font-semibold mb-3 text-slate-500 uppercase">
+                        <h1 className="text-md font-normal mb-3 text-slate-500 uppercase">
                             {parent?.parent}
                         </h1>
+                        <hr />
                         {parent?.children?.map((child) => (
                             <a key={child.name} href={child.link} className="group">
                                 <div className="py-2 rounded-lg w-full">
-                                    <p className="font-semibold text-slate-800">{child.name}</p>
+                                    <p className="font-normal text-slate-800">{child.name}</p>
                                     <p className="text-slate-500 group-hover:text-slate-800 animate-short">
                                         {child.desc}
                                     </p>
@@ -145,10 +146,10 @@ const Navbar = () => {
         setIsModalOpen(false);
     };
     return (
-        <nav className="fixed bg-gray-200/95 z-[1000]">
+        <nav className="fixed bg-gray-200/85 z-[1000] backdrop-blur-md drop-shadow-md">
             {/* Desktop */}
             <div className="hidden lg:block">
-                <div className="w-screen justify-between items-center flex p-5 text-gray-900">
+                <div className="w-screen justify-between items-center flex p-5 text-gray-900 py-3">
                     <div>
                         <ul className="flex items-center justify-center gap-10">
                             {links.map((link) => (
@@ -156,17 +157,17 @@ const Navbar = () => {
                                     {link.link ? (
                                         <a
                                             href={link.link}
-                                            className="font-semibold cursor-pointer hover:opacity-50"
+                                            className="font-normal cursor-pointer hover:opacity-50"
                                         >
                                             {link.parent}
                                         </a>
                                     ) : (
-                                        <button className="font-semibold cursor-default hover:opacity-50">
+                                        <button className="font-normal cursor-default hover:opacity-50">
                                             {link.parent}
                                         </button>
                                     )}
                                     {link.children && (
-                                        <div className="absolute top-0 -left-44 transition translate-y-4 invisible opacity-0 group-hover:opacity-100 group-hover:visible animate-short group-hover:transform z-50 min-w-[250px] transform">
+                                        <div className="absolute top-0 -left-[12rem] transition translate-y-4 invisible opacity-0 group-hover:opacity-100 group-hover:visible animate-short group-hover:transform z-50 min-w-[250px] transform">
                                             <div className="relative top-6 p-2 bg-white rounded-xl shadow-xl w-full flex flex-col z-50">
                                                 <div className="w-10 h-10 bg-white transform rotate-45 absolute top-0 z-0 translate-x-0 rounded-sm"></div>
                                                 {link.children && (
@@ -183,7 +184,7 @@ const Navbar = () => {
                                                                 className="z-50"
                                                             >
                                                                 <div className="py-2 px-4 hover:bg-slate-100 rounded-lg w-full">
-                                                                    <p className="font-semibold text-slate-800">
+                                                                    <p className="font-normal text-slate-800">
                                                                         {child.name}
                                                                     </p>
                                                                     <p className="text-sm text-slate-500">
