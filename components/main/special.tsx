@@ -47,7 +47,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({ categories }) => {
                                     </h3>
                                     <div className="flex justify-center items-center w-full h-24 rounded-full border border-gray-100">
                                         <Image
-                                            src={`${FileAPI}${category.image}`}
+                                            src={category.image ? `${FileAPI}${category.image}` : "/images/main_page/test.jpg"}
                                             alt={category.name}
                                             width={1000}
                                             height={1000}
