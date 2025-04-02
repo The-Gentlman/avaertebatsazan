@@ -14,9 +14,8 @@ export async function POST(req: Request) {
                 { status: 400 }
             );
         }
-
         const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, "");
-        const uploadDir = join(process.cwd(), "public/uploads", safeFolder);
+        const uploadDir = join(process.cwd(), "public", "uploads", safeFolder);
 
         await mkdir(uploadDir, { recursive: true });
 
@@ -25,6 +24,7 @@ export async function POST(req: Request) {
 
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
+
         await writeFile(filePath, buffer);
 
         const fileUrl = `/uploads/${safeFolder}/${filename}`;

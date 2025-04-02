@@ -6,7 +6,7 @@ export const uploadFile = async (
 
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("folder", folder); // Dynamic folder name
+    formData.append("folder", folder);
 
     try {
         const res = await fetch("/api/upload", {

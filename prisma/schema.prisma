@@ -16,7 +16,6 @@ model User {
   name          String?
   email         String    @unique
   image         String?
-  posts         Post[]
   accounts      Account[]
   sessions      Session[]
   reviews       Review[]  @relation("UserToReviews")
@@ -61,11 +60,18 @@ model Post {
   title     String
   content   String?
   published Boolean @default(false)
-  authorId  Int
-  author    User    @relation(fields: [authorId], references: [id])
+  categoryId Int
+  PostCategory   PostCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model PostCategory {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+
+  posts Post[]
 }
 
 model Category {
@@ -88,7 +94,7 @@ model Product {
   type          String[]  
   brand         String?
   quantity      Int        @default(0)
-  price         Decimal    @default(0.00)
+  price         Int        @default(0)
   images        String[] 
   createdAt     DateTime   @default(now()) @map("created_at")
   updatedAt     DateTime   @updatedAt @map("updated_at")
@@ -115,4 +121,17 @@ model Review {
   user      User     @relation("UserToReviews", fields: [userId], references: [id])
 
   @@map("reviews")
+}
+
+model File {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  filePath    String
+  image       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  is_active   Boolean  @default(true) @map("is_active")
+
+
+  @@map("files")
 }

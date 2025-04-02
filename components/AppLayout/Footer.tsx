@@ -35,7 +35,10 @@ const Footer: React.FC = () => {
                 background: "rgba(229, 231, 235, 0.95)",
                 color: "#000000",
                 padding: "40px 20px",
-                textAlign: "right"
+                textAlign: "right",
+                bottom: "0",
+                position: "fixed",
+                width: "100%",
             }}
         >
             <Row
