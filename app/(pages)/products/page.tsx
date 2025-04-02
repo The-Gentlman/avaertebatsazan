@@ -18,8 +18,11 @@ export default async function ProductsPage() {
         );
     }
     return (
-        <section className="w-full min-h-screen flex justify-center items-center pt-24 bg-gray-50">
-            <div className="w-[85%] px-6 py-8 bg-white shadow-lg rounded-lg">
+        <section className="w-full min-h-screen flex justify-center items-center pt-24 pb-5">
+            <div className="w-[85%] px-6 py-8 bg-gray-50 shadow-lg rounded-lg">
+                <div className="text-gray-800 mb-2 !text-3xl font-bold text-center pb-14">
+                    محصولات
+                </div>
                 <Row gutter={[20, 20]} justify="center">
                     {products.map((product) => (
                         <Col key={product.id} xs={24} sm={12} md={8} lg={6}>

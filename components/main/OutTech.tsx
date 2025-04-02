@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
@@ -74,13 +75,13 @@ const featuresData = [
 
 const OurTechnologies = () => {
     return (
-        <section className="w-full flex items-center justify-center py-32 overflow-hidden">
+        <section className="w-full flex items-center justify-center py-32 overflow-hidden bg-white">
             <div
                 className="space-y-8 p-4 md:p-6 max-w-6xl text-right"
                 dir="rtl"
             >
                 <h2 className="text-center text-2xl md:text-3xl font-bold text-gray-800">
-                    ویژگی‌های منحصر به فرد ما را کشف کنید
+                    ویژگی‌های آوا ارتباط سازان
                 </h2>
                 {featuresData.map((app, index) => (
                     <AnimatedFeature

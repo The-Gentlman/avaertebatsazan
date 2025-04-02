@@ -100,6 +100,7 @@ body {
     font-family: "Samim";
 }
 
-.ant-typography {
+.ant-typography,
+.ant-btn {
     font-family: "Samim";
 }
