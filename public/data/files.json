@@ -1,0 +1,183 @@
+[
+    {
+        "model": "posts.downloads",
+        "pk": 129,
+        "fields": {
+            "name": "XiR P8600 Ex SERIES ATEX ACCESSORY SOLUTIONS",
+            "document": 5,
+            "image": "/uploads/pdf/atex_xir_p8600_acc_apac.png",
+            "file": "/uploads/pdf/atex_xir_p8600_acc_apac.pdf",
+            "description": "From the drilling platform to the oil refinery, you deal with extremes – flammable gases, combustible dust, high-decibel noise and other hazards. Most accessories can’t take the punishment or perform under the pressure. That’s why it is critical to use the only ATEX accessories designed to withstand the perils and work with Motorola portables.",
+            "created_at": "2024-12-13T16:42:41.042Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 130,
+        "fields": {
+            "name": "Motorola CDR500 and CDR700 Reapeters",
+            "document": 6,
+            "image": "/uploads/pdf/Motorola_CDR500_and_CDR700_Reapeters.png",
+            "file": "/uploads/pdf/Motorola_CDR500_and_CDR700_Reapeters.pdf",
+            "description": "Remarkable flexibility that allows you to choose the frequency and power levels best for your business or combine two frequencies to create a bidirectional or crossband repeater",
+            "created_at": "2024-12-13T16:46:49.142Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 131,
+        "fields": {
+            "name": "F22A Base Station Antenna",
+            "document": 7,
+            "image": "/uploads/pdf/F22A-Base-Station-Antenna.png",
+            "file": "/uploads/pdf/F22A-Base-Station-Antenna.pdf",
+            "description": "",
+            "created_at": "2024-12-13T16:47:29.548Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 132,
+        "fields": {
+            "name": "IC-M304",
+            "document": 8,
+            "image": "/uploads/pdf/IC-M304.png",
+            "file": "/uploads/pdf/IC-M304.pdf",
+            "description": "One Powerful, Compact One Powerful, Compact Class D DSC Radio",
+            "created_at": "2024-12-13T16:48:45.674Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 133,
+        "fields": {
+            "name": "IC-M604A",
+            "document": 9,
+            "image": "/uploads/pdf/IC-M604A.png",
+            "file": "/uploads/pdf/IC-M604A.pdf",
+            "description": "The IC-M604A has excellent receive specifications* which allow a weak signal a better chance of being heard when louder signals are around it. The powerful 5.0W (typical) audio output from the front facing speaker further increases the audibility and quality of received calls.",
+            "created_at": "2024-12-13T16:50:04.529Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 134,
+        "fields": {
+            "name": "impres_energy_brochure",
+            "document": 10,
+            "image": "/uploads/pdf/impres_energy_brochure_2012.png",
+            "file": "/uploads/pdf/impres_energy_brochure_2012.pdf",
+            "description": "If you buy batteries on the initial purchase price alone, you could end up spending more in the long run. While other brands may look the same, their quality and performance vary dramatically.",
+            "created_at": "2024-12-13T16:51:09.112Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 135,
+        "fields": {
+            "name": "AN9003",
+            "document": 11,
+            "image": "/uploads/pdf/intrincically-safe-AN9003.png",
+            "file": "/uploads/pdf/intrincically-safe-AN9003.pdf",
+            "description": "Intrinsic safety (IS) is a low-energy signalling technique that prevents explosions from occurring by ensuring that the energy transferred to a hazardous area is well below the energy required to initiate an explosion. The energy levels made available for signalling are small but useable and more than adequate for the majority of instrumentation systems.",
+            "created_at": "2024-12-13T16:52:12.325Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 136,
+        "fields": {
+            "name": "IP-Site-Connect",
+            "document": 12,
+            "image": "/uploads/pdf/IP-Site-Connect.png",
+            "file": "/uploads/pdf/IP-Site-Connect.pdf",
+            "description": "In IP Site Connect mode, repeaters across dispersed locations exchange voice, data, and control packets over an IPv4-based back-end network.",
+            "created_at": "2024-12-13T16:53:11.792Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 137,
+        "fields": {
+            "name": "MOTOTRBO™ RADIO ACCESSORIES THE POWER OF YOUR RADIO UNLEASHED",
+            "document": 13,
+            "image": "/uploads/pdf/mototrbo_accessories_catalog.png",
+            "file": "/uploads/pdf/mototrbo_accessories_catalog.pdf",
+            "description": "MOTOTRBO radios are already best in class, but to help you work at your best, you need enhancements targeted to your specific workplace. We’ve developed a line of accessories with unique features designed to optimize the performance of your radio in your work environment, unleashing the full power of the industry’s most advanced digital radio platform.",
+            "created_at": "2024-12-13T16:54:13.681Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 138,
+        "fields": {
+            "name": "MOTOTRBO™ COMMERCIAL RADIO ACCESSORIES THE POWER OF YOUR RADIO UNLEASHED",
+            "document": 14,
+            "image": "/uploads/pdf/MOTOTRBO_Commercial_Tier_Accessory_Catalog.png",
+            "file": "/uploads/pdf/MOTOTRBO_Commercial_Tier_Accessory_Catalog.pdf",
+            "description": "MOTOTRBO radios are already best in class, but to help you work at your best, you need enhancements targeted to your specific workplace. We’ve developed a line of accessories with unique features designed to optimize the performance of your radio in your work environment, unleashing the full power of the industry’s most advanced digital radio platform.",
+            "created_at": "2024-12-13T16:55:13.962Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 139,
+        "fields": {
+            "name": "MOTOTRBO_DP4000_Ex_ATEX",
+            "document": 15,
+            "image": "/uploads/pdf/MOTOTRBO_DP4000_Ex_ATEX_EN.png",
+            "file": "/uploads/pdf/MOTOTRBO_DP4000_Ex_ATEX_EN.pdf",
+            "description": "Threats from explosive gas, combustible dust or chemical vapours, from an oil rig to an open mine, your workers confront them daily. Safe, reliable communication is absolutely critical in such dangerous environments. That’s where the power and performance of MOTOTRBO digital radios stand out.",
+            "created_at": "2024-12-13T16:56:05.858Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 140,
+        "fields": {
+            "name": "MOTOTRBO-Update-Siegfried-Punzenberger",
+            "document": 16,
+            "image": "/uploads/pdf/MOTOTRBO-Update-Siegfried-Punzenberger.png",
+            "file": "/uploads/pdf/MOTOTRBO-Update-Siegfried-Punzenberger.pdf",
+            "description": "DIGITAL MOBILE RADIO Open ETSI Standard • ETSI TS 102 361 • Published 2005 DMR Association",
+            "created_at": "2024-12-13T16:57:05.208Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 141,
+        "fields": {
+            "name": "MOTOTRBO WORKSHOP",
+            "document": 17,
+            "image": "/uploads/pdf/mototrboworkshoppresentationr2-150930165639-lva1-app6891.png",
+            "file": "/uploads/pdf/mototrboworkshoppresentationr2-150930165639-lva1-app6891.pdf",
+            "description": "ETSI Technical Standard 102 361 1~4 (ETSI DMR Standard). Open Standard using TDMA and ABME+2. Uses existing PMR frequencies: VHF and UHF. Feature rich and future proof.",
+            "created_at": "2024-12-13T16:57:53.772Z",
+            "is_active": true
+        }
+    },
+    {
+        "model": "posts.downloads",
+        "pk": 142,
+        "fields": {
+            "name": "SLR5000-DS-APME-0515",
+            "image": "/uploads/pdf/SLR5000-DS-APME-0515.png",
+            "file": "/uploads/pdf/SLR5000-DS-APME-0515.pdf",
+            "description": "For your business to be successful, you need dependable voice and data communications that reach every corner of your operations. The MOTOTRBO SLR 5000 Series repeater delivers high performance, high reliability two-way radio service with all the features you need to connect your workplace.",
+            "created_at": "2024-12-13T16:58:43.829Z",
+            "is_active": true
+        }
+    }
+]

@@ -17,7 +17,6 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
     const [isPlaying, setIsPlaying] = useState(true);
     const [itemsPerSlide, setItemsPerSlide] = useState(3);
     const carouselRef = useRef<any>(null);
-    const ImageAPI = process.env.NEXT_PUBLIC_URL;
 
 
     useEffect(() => {
@@ -99,7 +98,7 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
                                             }`}
                                         cover={
                                             <Image
-                                                src={ImageAPI + product.image}
+                                                src={product.images[0]}
                                                 alt={product.name}
                                                 width={300}
                                                 height={200}

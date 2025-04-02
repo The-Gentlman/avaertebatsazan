@@ -9,6 +9,11 @@ const NavbarData = {
             parent: "محصولات",
             children: [
                 {
+                    name: "تمامی محصولات",
+                    link: "/products",
+                    desc: "اطلاعات بیسیم های شرکت"
+                },
+                {
                     name: "بیسیم",
                     link: "/payments",
                     desc: "اطلاعات بیسیم های شرکت"

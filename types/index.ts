@@ -9,6 +9,7 @@ export type MetaType = {
 export type CategoryType = {
     id: number;
     name: string;
+    nameFa: string;
     description: string;
     image?: string;
     isActive: boolean;
@@ -39,8 +40,18 @@ export type ProductType = {
     updatedAt: Date;
     isActive: boolean;
     isAvailable: boolean;
-    data: any | null;
-    details: any | null;
+    data: JSON | null;
+    details: JSON | null;
     categories: Array<CategoryType>;
     reviews: Array<ReviewType>;
+};
+
+export type FilesType = {
+    id: number;
+    name: string;
+    description: string | null;
+    filePath: string | null;
+    image: Array<string>;
+    createdAt: Date;
+    is_active: boolean;
 };

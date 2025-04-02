@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
                 padding: "40px 20px",
                 textAlign: "right",
                 bottom: "0",
-                position: "fixed",
+                position: "relative",
                 width: "100%",
             }}
         >

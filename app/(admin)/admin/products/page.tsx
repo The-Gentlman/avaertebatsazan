@@ -1,22 +1,35 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Button } from "antd";
+import { DataModal, DataTable } from "@/components/admin/DataTable";
 import { useState, useEffect } from "react";
+import { uploadFile } from "@/hooks/useFileUpload";
 
 export default function ProductsPage() {
     const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [modalOpen, setModalOpen] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         title: "",
         brand: "",
+        type: [],
+        description: "",
         quantity: 1,
         price: "",
-        image: "",
+        images: [],
+        isActive: true,
+        isAvailable: true,
+        data: {},
+        details: {},
+        categories: [],
     });
 
     useEffect(() => {
         fetchProducts();
+        fetchCategories();
     }, []);
 
     const fetchProducts = async () => {
@@ -29,157 +42,98 @@ export default function ProductsPage() {
         }
     };
 
-    const handleInputChange = (e: any) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = async (e: any) => {
-        e.preventDefault();
+    const fetchCategories = async () => {
         try {
-            const res = await fetch("/api/admin/products", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
-            });
-
-            if (res.ok) {
-                fetchProducts();
-                setModalOpen(false);
-                setFormData({ name: "", title: "", brand: "", quantity: 1, price: "", image: "" });
-            } else {
-                console.error("Failed to add product");
-            }
+            const res = await fetch("/api/admin/categories");
+            const data = await res.json();
+            setCategories(data || []);
         } catch (err) {
-            console.error("Error adding product:", err);
+            console.error("Error fetching categories:", err);
         }
     };
 
+    const handleSave = async (newData: any) => {
+        const res = await fetch("/api/admin/products", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newData),
+        });
+
+        if (res.ok) {
+            fetchProducts();
+            setModalOpen(false);
+        }
+    };
+
+    const columns = [
+        { key: "id", label: "ID" },
+        { key: "name", label: "Name" },
+        { key: "description", label: "Description" },
+        { key: "title", label: "Title" },
+        { key: "brand", label: "Brand" },
+        { key: "quantity", label: "Quantity" },
+        { key: "price", label: "Price" },
+        { key: "isActive", label: "Active" },
+        { key: "isAvailable", label: "Available" },
+        { key: "createdAt", label: "Created At" },
+        { key: "updatedAt", label: "Updated At" },
+        { key: "data", label: "Data" },
+        { key: "details", label: "Details" },
+        { key: "categories", label: "Categories" },
+    ];
+    console.log(products)
     return (
-        <div className="container mx-auto p-4">
-            <h1 className="text-2xl font-bold mb-4">🛒 Product List</h1>
+        <div className="container mx-auto p-4 pt-20">
+            <h1 className="text-2xl font-bold mb-4">Admin Dashboard - Products</h1>
 
-            {/* Add Product Button */}
-            <button
-                onClick={() => setModalOpen(true)}
-                className="bg-blue-500 text-white px-4 py-2 rounded mb-4"
-            >
-                ➕ Add New Product
-            </button>
+            <Button type="primary" onClick={() => setModalOpen(true)}>
+                Add New Product
+            </Button>
 
-            {/* Products Table */}
-            <table className="w-full border-collapse border border-gray-300">
-                <thead>
-                    <tr className="bg-gray-100">
-                        <th className="border p-2">ID</th>
-                        <th className="border p-2">Name</th>
-                        <th className="border p-2">Title</th>
-                        <th className="border p-2">Brand</th>
-                        <th className="border p-2">Quantity</th>
-                        <th className="border p-2">Price</th>
-                        <th className="border p-2">Image</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {products.map((product: any) => (
-                        <tr key={product.id} className="text-center">
-                            <td className="border p-2">{product.id}</td>
-                            <td className="border p-2">{product.name}</td>
-                            <td className="border p-2">{product.title}</td>
-                            <td className="border p-2">{product.brand}</td>
-                            <td className="border p-2">{product.quantity}</td>
-                            <td className="border p-2">${product.price}</td>
-                            <td className="border p-2">
-                                {product.image ? (
-                                    <img src={product.image} alt={product.name} className="w-16 h-16 mx-auto" />
-                                ) : (
-                                    "No Image"
-                                )}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <DataTable columns={columns} data={products} />
 
-            {/* Modal */}
-            {modalOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-                    <div className="bg-white p-6 rounded shadow-lg w-96">
-                        <h2 className="text-xl font-bold mb-4">Add New Product</h2>
-
-                        <form onSubmit={handleSubmit}>
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Product Name"
-                                value={formData.name}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                                required
-                            />
-                            <input
-                                type="text"
-                                name="title"
-                                placeholder="Title"
-                                value={formData.title}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                                required
-                            />
-                            <input
-                                type="text"
-                                name="brand"
-                                placeholder="Brand"
-                                value={formData.brand}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                                required
-                            />
-                            <input
-                                type="number"
-                                name="quantity"
-                                placeholder="Quantity"
-                                value={formData.quantity}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                                required
-                            />
-                            <input
-                                type="number"
-                                name="price"
-                                placeholder="Price"
-                                value={formData.price}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                                required
-                            />
-                            <input
-                                type="text"
-                                name="image"
-                                placeholder="Image URL"
-                                value={formData.image}
-                                onChange={handleInputChange}
-                                className="w-full border p-2 mb-2"
-                            />
-
-                            <div className="flex justify-end mt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setModalOpen(false)}
-                                    className="bg-gray-400 text-white px-4 py-2 rounded mr-2"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="bg-green-500 text-white px-4 py-2 rounded"
-                                >
-                                    Submit
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
+            <DataModal
+                isOpen={modalOpen}
+                onClose={() => setModalOpen(false)}
+                onSave={handleSave}
+                initialValues={formData}
+                fields={[
+                    { name: "name", label: "Name", type: "text", required: true },
+                    { name: "title", label: "Title", type: "text", required: true },
+                    { name: "brand", label: "Brand", type: "text", required: true },
+                    { name: "quantity", label: "Quantity", type: "number", required: false },
+                    { name: "price", label: "Price", type: "number", required: false },
+                    { name: "data", label: "Data", type: "text", required: true },
+                    { name: "details", label: "Details", type: "text", required: true },
+                    {
+                        name: "categories",
+                        label: "Categories",
+                        type: "select",
+                        multiple: true,
+                        options: categories.map((category: any) => ({
+                            label: category.name,
+                            value: category.id,
+                        })),
+                        required: true,
+                    },
+                    { name: "description", label: "Description", type: "textarea" },
+                    { name: "isActive", label: "Active", type: "switch" },
+                    { name: "isAvailable", label: "Available", type: "switch" },
+                    {
+                        name: "images",
+                        label: "Images",
+                        type: "file",
+                        multiple: true,
+                        fileTypes: ["image/*"],
+                    },
+                ]}
+                onFileUpload={async (files: File[], _fieldName: any) => {
+                    const uploadedUrls = await Promise.all(
+                        files.map((file) => uploadFile(file, "products"))
+                    );
+                    return uploadedUrls;
+                }}
+            />
         </div>
     );
 }

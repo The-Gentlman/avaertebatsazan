@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { Table, Modal, Button, Form, Input, Switch, Upload } from 'antd';
+import { Table, Modal, Button, Form, Input, Switch, Upload, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { UploadOutlined } from '@ant-design/icons';
 import { uploadFile } from "@/hooks/useFileUpload";
@@ -43,37 +43,46 @@ interface DataModalProps {
     initialValues: any;
     fields: any;
 }
-
 export function DataModal({ isOpen, onClose, onSave, initialValues, fields }: DataModalProps) {
     const [form] = Form.useForm();
-    const [image, setImage] = useState<File | null>(null);
-    const [imageUrl, setImageUrl] = useState<string | null>(null);
+    const [images, setImages] = useState<string[]>([]);
+    const [categories, setCategories] = useState<{ label: string; value: string }[]>([]);
 
-    const handleFileChange = async (file: File) => {
-        setImage(file);
+    useEffect(() => {
+        fetchCategories();
+    }, []);
 
-        const uploadedUrl = await uploadFile(file, "category");
-        if (uploadedUrl) {
-            setImageUrl(uploadedUrl);
+    const fetchCategories = async () => {
+        try {
+            const res = await fetch("/api/admin/categories");
+            const data = await res.json();
+            const options = data.map((cat: any) => ({
+                label: cat.name,
+                value: cat.id,
+            }));
+            setCategories(options);
+        } catch (err) {
+            console.error("Error fetching categories:", err);
         }
     };
 
-    const handleFileUpload = async (file: File) => {
+    const handleFileChange = async (file: File, multiple: boolean) => {
         const uploadedUrl = await uploadFile(file, "category");
-        return uploadedUrl;
+        if (uploadedUrl) {
+            setImages((prevImages) => (multiple ? [...prevImages, uploadedUrl] : [uploadedUrl]));
+            form.setFieldsValue({ images: multiple ? [...images, uploadedUrl] : [uploadedUrl] });
+        }
     };
 
     const handleSave = async (values: any) => {
-        if (imageUrl) {
-            values.image = imageUrl;
-        }
+        values.images = images; // Ensure images are stored properly
         onSave(values);
     };
 
     return (
         <Modal
             open={isOpen}
-            title="Add Category"
+            title="Add Product"
             onCancel={onClose}
             onOk={() => form.submit()}
         >
@@ -86,7 +95,7 @@ export function DataModal({ isOpen, onClose, onSave, initialValues, fields }: Da
                 {fields.map((field: any) => {
                     if (field.type === "text" || field.type === "textarea") {
                         return (
-                            <Form.Item key={field.name} name={field.name} label={field.label} rules={[{ required: true }]}>
+                            <Form.Item key={field.name} name={field.name} label={field.label} rules={[{ required: field.required }]}>
                                 {field.type === "textarea" ? <Input.TextArea /> : <Input />}
                             </Form.Item>
                         );
@@ -96,20 +105,32 @@ export function DataModal({ isOpen, onClose, onSave, initialValues, fields }: Da
                             <Form.Item key={field.name} name={field.name} label={field.label}>
                                 <Upload
                                     beforeUpload={(file) => {
-                                        handleFileChange(file);
+                                        handleFileChange(file, field.multiple);
                                         return false;
                                     }}
+                                    multiple={field.multiple} // Control multiple uploads
                                     showUploadList={false}
                                 >
-                                    <Button icon={<UploadOutlined />}>Select Image</Button>
+                                    <Button icon={<UploadOutlined />}>
+                                        {field.multiple ? "Select Images" : "Select Image"}
+                                    </Button>
                                 </Upload>
-                                {imageUrl && (
-                                    <img
-                                        src={imageUrl}
-                                        alt="Selected"
-                                        style={{ width: 100, height: 100, marginTop: 10 }}
-                                    />
-                                )}
+                                <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+                                    {images.map((url, index) => (
+                                        <img key={index} src={url} alt={`Uploaded ${index}`} style={{ width: 80, height: 80, borderRadius: 5 }} />
+                                    ))}
+                                </div>
+                            </Form.Item>
+                        );
+                    }
+                    if (field.name === "categories") {
+                        return (
+                            <Form.Item key={field.name} name={field.name} label={field.label} rules={[{ required: true }]}>
+                                <Select
+                                    mode="multiple" // Allow selecting multiple categories
+                                    options={categories}
+                                    placeholder="Select Categories"
+                                />
                             </Form.Item>
                         );
                     }
