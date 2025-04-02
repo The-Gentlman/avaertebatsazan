@@ -64,3 +64,36 @@ body {
     background: var(--background);
     direction: rtl;
 }
+
+.product-details-tabs .ant-tabs-nav {
+    margin-bottom: 0 !important;
+    font-family: "Samim";
+}
+
+.product-details-tabs .ant-tabs-tab {
+    font-size: 16px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+    font-family: "Samim";
+}
+
+.product-details-tabs .ant-tabs-tab:hover {
+    color: #1890ff;
+    font-family: "Samim";
+}
+
+.product-details-tabs .ant-tabs-tab.ant-tabs-tab-active {
+    background-color: #f5f8ff;
+    border-bottom-color: #1890ff;
+}
+
+.product-details-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: #1890ff;
+    font-weight: 300;
+    font-family: "Samim";
+}
+
+.product-details-tabs .ant-tabs-content {
+    padding: 24px;
+    font-family: "Samim";
+}

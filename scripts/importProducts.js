@@ -30,7 +30,7 @@ async function importProducts() {
                     title: product.fields.title,
                     description: product.fields.description,
                     images: product.fields.image,
-                    type: [],
+                    type: product.fields.type,
                     brand: product.fields.brand || null,
                     quantity: product.fields.quantity || 0,
                     price: 0,
