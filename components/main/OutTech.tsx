@@ -75,7 +75,7 @@ const featuresData = [
 
 const OurTechnologies = () => {
     return (
-        <section className="w-full flex items-center justify-center py-32 overflow-hidden bg-white">
+        <section className="w-full flex items-center justify-center py-32 overflow-hidden">
             <div
                 className="space-y-8 p-4 md:p-6 max-w-6xl text-right"
                 dir="rtl"

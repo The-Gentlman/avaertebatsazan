@@ -90,7 +90,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({ categories }) => {
                                         `}>
                                             {/* Background Overlay */}
                                             <div className={`
-                                                absolute inset-0 bg-gradient-to-t from-blue-800/90 to-blue-600/80
+                                                absolute inset-0 bg-gradient-to-t from-gray-200/90 to-gray-100/20 backdrop-blur-2xl
                                                 transition-opacity duration-300
                                                 ${hoveredCategory === category.id ? 'opacity-90' : 'opacity-0'}
                                                 z-10
@@ -131,7 +131,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({ categories }) => {
                                                 <Button
                                                     type="primary"
                                                     size="large"
-                                                    className="bg-blue-600 hover:bg-blue-700"
+                                                    className="bg-blue-600 hover:bg-blue-700 "
                                                     onClick={handleClick}
                                                     loading={loading}
                                                 >
