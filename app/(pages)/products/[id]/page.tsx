@@ -57,8 +57,8 @@ export default async function ProductPage({ params }: ProductProps) {
             children: (
                 <Table
                     columns={[
-                        { title: "ویژگی", dataIndex: "name", key: "name", className: "font-medium" },
-                        { title: "توضیحات", dataIndex: "value", key: "value" },
+                        { title: "ویژگی", dataIndex: "name", key: "name", className: "font-samim" },
+                        { title: "توضیحات", dataIndex: "value", key: "value", className: "font-samim" },
                     ]}
                     dataSource={productInfoData}
                     pagination={false}
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: ProductProps) {
     ];
 
     return (
-        <section className="py-24 bg-gray-50 px-4 md:px-8 min-h-screen">
+        <section className="py-24 bg-gray-50 px-4 md:px-8 min-h-screen font-samim">
             <div className="max-w-7xl mx-auto">
                 <Row gutter={[32, 48]} className="mb-8">
                     {/* Image Gallery Column - Client Component */}
@@ -83,12 +83,12 @@ export default async function ProductPage({ params }: ProductProps) {
                         <div className="bg-white p-6 rounded-lg shadow-sm h-full">
                             <h1 className="font-bold text-gray-800 mb-2">{product.title}</h1>
                             <h2 className="text-xl text-gray-700 mb-1">{product.name}</h2>
-                            <h3 className="text-gray-500 mb-4">برند: <span className="font-medium">{product.brand || "مشخص نشده"}</span></h3>
+                            <h3 className="text-gray-500 mb-4">برند: <span className="font-semibold">{product.brand || "مشخص نشده"}</span></h3>
 
                             <Divider className="my-4" />
 
                             <div className="mb-6">
-                                <h2 className="text-lg font-semibold mb-3">ویژگی‌ها</h2>
+                                <h2 className="text-lg font-samim mb-3">ویژگی‌ها</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {product.type.map((feature: string) => (
                                         <span key={feature} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: ProductProps) {
 
                             <Divider className="my-4" />
 
-                            <div className="flex items-center gap-4 mb-4">
+                            <div className="flex items-center gap-4 mb-4 font-samim">
                                 <div className="flex items-center gap-2">
                                     <FaShieldAlt className="text-blue-600" />
                                     <span className="text-sm">گارانتی معتبر</span>
@@ -115,7 +115,7 @@ export default async function ProductPage({ params }: ProductProps) {
 
                     {/* Price and Actions */}
                     <Col xs={24} md={14} lg={8} className="md:col-start-13 lg:col-start-auto h-full">
-                        <Card className="shadow-sm border-0 h-full">
+                        <Card className="shadow-sm border-0 h-full font-samim">
                             <div className="space-y-4">
                                 <div className="p-3 bg-gray-50 rounded-lg">
                                     <h3 className="text-gray-700">گارانتی: <span className="font-medium">شرکت آوا ارتباط سازان</span></h3>
@@ -140,7 +140,7 @@ export default async function ProductPage({ params }: ProductProps) {
                                     type="primary"
                                     block
                                     size="large"
-                                    className="bg-blue-600 hover:bg-blue-700 h-12 text-lg"
+                                    className="bg-blue-600 hover:bg-blue-700 h-12 text-lg font-samim"
                                 >
                                     برای اطلاع از محصول تماس بگیرید
                                 </Button>
@@ -161,16 +161,15 @@ export default async function ProductPage({ params }: ProductProps) {
                 </Row>
 
                 {/* Product Details Tabs */}
-                <div className="bg-white rounded-lg shadow-sm mb-8 font-samim">
+                <div className="bg-white rounded-lg shadow-sm mb-8">
                     <Tabs
                         defaultActiveKey="1"
                         items={productDetailesData}
-                        className="product-details-tabs font-samim"
+                        className="product-details-tabs"
                         tabBarStyle={{
                             marginBottom: 0,
                             padding: "0 16px",
                             borderBottom: "1px solid #f0f0f0",
-                            fontFamily: "Samim",
                         }}
                         tabBarGutter={32}
                         size="large"

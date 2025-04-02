@@ -63,6 +63,8 @@ body {
     color: var(--foreground);
     background: var(--background);
     direction: rtl;
+    font-family: "Samim";
+    scroll-behavior: smooth;
 }
 
 .product-details-tabs .ant-tabs-nav {
@@ -95,5 +97,9 @@ body {
 
 .product-details-tabs .ant-tabs-content {
     padding: 24px;
+    font-family: "Samim";
+}
+
+.ant-typography {
     font-family: "Samim";
 }

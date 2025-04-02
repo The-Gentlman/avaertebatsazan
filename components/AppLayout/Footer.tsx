@@ -32,9 +32,10 @@ const Footer: React.FC = () => {
     return (
         <AntFooter
             style={{
-                background: "rgba(229, 231, 235, 0.95)",
-                color: "#000000",
+                background: "#7c7c7c",
+                color: "#fff",
                 padding: "40px 20px",
+                paddingBottom: "10px",
                 textAlign: "right",
                 bottom: "0",
                 position: "relative",
@@ -82,9 +83,9 @@ const Footer: React.FC = () => {
                     <Title
                         level={4}
                         style={{
-                            color: "#1a1a1a",
+                            color: "#fff",
                             marginBottom: "16px",
-                            borderBottom: "1px solid #00000080",
+                            borderBottom: "1px solid #fff",
                             paddingBottom: "8px"
                         }}
                     >
@@ -95,7 +96,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.instagram}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-black hover:text-pink-600 transition duration-200 m-2"
+                            className="text-white hover:text-pink-600 transition duration-200 m-2"
                             aria-label="Instagram"
                         >
                             <FaInstagram />
@@ -104,7 +105,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.whatsapp}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-black hover:text-green-500 transition duration-200 m-2"
+                            className="text-white hover:text-green-500 transition duration-200 m-2"
                             aria-label="WhatsApp"
                         >
                             <FaWhatsapp />
@@ -113,7 +114,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.googleMaps}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-black hover:text-red-500 transition duration-200 m-2"
+                            className="text-white hover:text-red-500 transition duration-200 m-2"
                             aria-label="Google Maps"
                         >
                             <FaMapMarkerAlt />
@@ -122,7 +123,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.telegram}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-black hover:text-blue-400 transition duration-200 m-2"
+                            className="text-white hover:text-blue-400 transition duration-200 m-2"
                             aria-label="telegram Maps"
                         >
                             <FaTelegram />
@@ -133,9 +134,9 @@ const Footer: React.FC = () => {
                     <Title
                         level={4}
                         style={{
-                            color: "#1a1a1a",
+                            color: "#fff",
                             marginBottom: "16px",
-                            borderBottom: "1px solid #00000080",
+                            borderBottom: "1px solid #fff",
                             paddingBottom: "8px"
                         }}
                     >
@@ -158,8 +159,8 @@ const Footer: React.FC = () => {
             </Row>
 
             {/* Footer Bottom */}
-            <Row justify="center" style={{ marginTop: "40px", color: "#aaa" }}>
-                <Text>
+            <Row justify="center" style={{ marginTop: "40px", color: "#fff" }}>
+                <Text style={{ color: "#fff" }}>
                     © 2023-{new Date().getFullYear()} تمامی حقوق مادی و معنوی
                     این وبسایت متعلق به شرکت آوا ارتباط سازان می باشد.
                 </Text>

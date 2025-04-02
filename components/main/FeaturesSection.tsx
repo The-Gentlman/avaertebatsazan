@@ -67,7 +67,7 @@ const FeaturesSection = () => {
             <Title
                 level={3}
                 style={{ marginBottom: "8px" }}
-                className="pb-4 text-center "
+                className="pb-4 text-center font-samimFd"
             >
                 آوا ارتباط سازان همراه شما
             </Title>
@@ -98,14 +98,15 @@ const FeaturesSection = () => {
                             borderRadius: "10px",
                             margin: "20px 20px",
                             boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-                            minHeight: "250px"
+                            minHeight: "250px",
+                            fontFamily: "samim"
                         }}
                     >
                         {feature.icon}
                         <Title level={4} style={{ marginTop: "10px" }}>
                             {feature.title}
                         </Title>
-                        <Text style={{ color: "#555" }}>
+                        <Text style={{ color: "#555", }}>
                             {feature.description}
                         </Text>
                     </div>

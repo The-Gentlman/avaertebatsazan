@@ -37,7 +37,7 @@ const NavModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
     return (
         <div className="block lg:hidden absolute top-0 w-screen z-50 h-screen">
-            <div className="bg-white text-slate-600  w-full min-h-[600px] h-auto p-3 flex flex-col justify-between">
+            <div className="bg-white text-slate-600  w-full min-h-full h-auto p-3 flex flex-col justify-between">
                 <div className="relative ">
                     <div className="flex items-center justify-between pb-5">
                         <Link href="/">
@@ -58,7 +58,6 @@ const NavModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                             <svg width="40" height="40" viewBox="0 0 40 40" >
                                 <path
                                     d="M25.6 14.3a1 1 0 0 1 0 1.4l-4.24 4.25 4.25 4.24a1 1 0 1 1-1.42 1.42l-4.24-4.25-4.24 4.25a1 1 0 0 1-1.42-1.42l4.25-4.24-4.25-4.24a1 1 0 0 1 1.42-1.42l4.24 4.25 4.24-4.25a1 1 0 0 1 1.42 0z"
-                                    fill="#4F5B76"
                                 ></path>
                             </svg>
                         </button>
@@ -218,7 +217,7 @@ const Navbar = () => {
 
             {/* Mobile */}
             <div className="lg:hidden text-gray-950 w-[100vw]">
-                <div className="p-7">
+                <div className="px-7 py-3">
                     <div className="flex justify-between items-center">
                         <Link href="/">
                             <Image
@@ -231,7 +230,7 @@ const Navbar = () => {
                         </Link>
                         <button
                             onClick={openModal}
-                            className="bg-black bg-opacity-5 py-3 px-4 rounded-full cursor-pointer"
+                            className="py-3 px-4 rounded-full cursor-pointer"
                         >
                             <svg width="16" height="10" viewBox="0 0 16 10">
                                 <title>Open mobile navigation</title>

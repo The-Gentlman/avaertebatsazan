@@ -129,7 +129,7 @@ export default function RootLayout({
     <html lang="fa">
       <body>
         <Navbar />
-        <section className="pt-4">
+        <section className="pt-4 font-samim">
           {children}
         </section>
         <Footer />
