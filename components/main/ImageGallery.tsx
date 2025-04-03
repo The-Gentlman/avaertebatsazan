@@ -35,10 +35,10 @@ const ImageGallery = () => {
     ];
 
     return (
-        <section className="bg-white py-40">
+        <section className="bg-white/20 py-40">
             <div className="flex flex-col items-center w-full text-center">
                 <div className="text-black w-[80%] text-center pb-10">
-                    <h4 className="text-lg mb-4">
+                    <h4 className="text-lg mb-8 font-bold">
                         چرا از بين دارندگان پروانه تجهيزات راديويى شركت آوا
                         ارتباط سازان را انتخاب كنيم ؟
                     </h4>

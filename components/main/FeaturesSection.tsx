@@ -55,19 +55,12 @@ const FeaturesSection = () => {
     ];
 
     return (
-        <section
-            style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "justify",
-                backgroundColor: "#f9f9f9"
-            }}
-            className="py-40 pb-32"
+        <section className="flex flex-col items-center justify-center bg-white/50 py-40 pb-32"
         >
             <Title
                 level={3}
                 style={{ marginBottom: "8px" }}
-                className="pb-4 text-center font-samimFd"
+                className="pb-8 text-center font-bold font-samimFd"
             >
                 آوا ارتباط سازان همراه شما
             </Title>
@@ -85,7 +78,8 @@ const FeaturesSection = () => {
                     display: "grid",
                     gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
                     gap: "20px",
-                    width: "100%"
+                    width: "100%",
+                    backgroundColor: "transparent"
                 }}
             >
                 {features.map((feature, index) => (

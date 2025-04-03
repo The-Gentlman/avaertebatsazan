@@ -40,6 +40,7 @@ const Footer: React.FC = () => {
                 bottom: "0",
                 position: "relative",
                 width: "100%",
+                zIndex: "1000",
             }}
         >
             <Row

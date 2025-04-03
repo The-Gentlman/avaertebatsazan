@@ -7,6 +7,7 @@ import OurTechnologies from "@/components/main/OutTech";
 import BlogCarousel from "@/components/main/Products";
 import ProductDetails from "@/components/main/special";
 import TopSlider from "@/components/main/Top-Slider";
+import { Divider } from "antd";
 import { unstable_noStore as noStore } from "next/cache";
 import prisma from "@/lib/prisma";
 import { CategoryType, ProductType } from "@/types";
@@ -21,10 +22,12 @@ export default async function Home() {
     });
 
     return (
-
         <section>
             <TopSlider />
             <ImageGallery />
+            <div className="w-9/12 mx-auto">
+                <Divider />
+            </div>
             <FeaturesSection />
             <Image
                 src="/images/main_page/seperator.jpg"
@@ -37,6 +40,9 @@ export default async function Home() {
             />
             <LogoCarousel />
             <BlogCarousel products={products} />
+            <div className="w-9/12 mx-auto">
+                <Divider />
+            </div>
             <OurTechnologies />
             <ProductDetails categories={categories} />
         </section>

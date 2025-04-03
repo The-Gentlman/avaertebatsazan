@@ -4,6 +4,7 @@ import Navbar from "@/components/AppLayout/Navbar";
 import metaConfig from "@/config/meta";
 import { getUrl } from "@/lib/utils";
 import Footer from "@/components/AppLayout/Footer";
+import AnimatedBackground from "@/components/AppLayout/AnimatedBackground";
 
 export const metadata: Metadata = {
   title: {
@@ -129,9 +130,9 @@ export default function RootLayout({
     <html lang="fa">
       <body>
         <Navbar />
-        <section className="pt-4 font-samim">
-          {children}
-        </section>
+        <section>              <AnimatedBackground
+        />
+          {children}</section>
         <Footer />
       </body>
     </html>

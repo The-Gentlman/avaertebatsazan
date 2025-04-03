@@ -32,6 +32,7 @@ export type ProductType = {
     title: string | null;
     description: string | null;
     type: Array<string>;
+    categoriesIds: Array<number>;
     brand: string | null;
     quantity: number;
     price: number;
@@ -54,4 +55,15 @@ export type FilesType = {
     image: Array<string>;
     createdAt: Date;
     is_active: boolean;
+};
+
+export type PostType = {
+    id: number;
+    title: string;
+    content: string;
+    published: boolean;
+    category: CategoryType | null;
+    categoryId: number | null;
+    createdAt: Date;
+    updatedAt: Date;
 };

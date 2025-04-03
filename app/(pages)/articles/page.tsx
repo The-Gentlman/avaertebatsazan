@@ -1,0 +1,97 @@
+import prisma from "@/lib/prisma";
+import { PostType } from "@/types";
+import Link from "next/link";
+import { formatDistanceToNow } from "date-fns";
+import { faIR } from "date-fns/locale";
+
+export default async function ArticlesPage() {
+    const articles: PostType[] = await prisma.post.findMany({
+        orderBy: {
+            createdAt: "desc",
+        },
+        include: {
+            category: true,
+        },
+    });
+
+    if (!articles || articles.length === 0) {
+        return (
+            <div className="w-full min-h-screen flex justify-center items-center bg-gray-50">
+                <div className="text-center p-8 max-w-md">
+                    <div className="text-6xl mb-4">📝</div>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-2">هیچ مقاله‌ای یافت نشد</h2>
+                    <p className="text-gray-600">در حال حاضر مقاله‌ای برای نمایش وجود ندارد.</p>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <section className="bg-gray-50 min-h-screen pt-10">
+            <div className="max-w-3xl mx-auto px-4 py-16">
+                {/* Page Header */}
+                <div className="mb-12 text-center">
+                    <h1 className="text-3xl font-bold text-gray-800">مقالات و آموزش‌ها</h1>
+                    <div className="w-16 h-1 bg-blue-600 mx-auto mt-2"></div>
+                </div>
+
+                {/* Articles List */}
+                <div className="space-y-6">
+                    {articles.map((article) => {
+                        const formattedDate = formatDistanceToNow(new Date(article.createdAt), {
+                            addSuffix: true,
+                            locale: faIR,
+                        });
+
+                        // Get a preview of the content (first 120 characters)
+                        const contentPreview = article.content
+                            ? article.content.substring(0, 150) + (article.content.length > 150 ? "..." : "")
+                            : "";
+
+                        return (
+                            <div
+                                key={article.id}
+                                className="border-b border-gray-200 pb-4 last:border-none"
+                            >
+                                {/* Category */}
+                                {article.category && (
+                                    <span className="text-sm text-blue-600 font-medium">
+                                        {article.category.nameFa} / {article.category.name}
+                                    </span>
+                                )}
+
+                                {/* Title */}
+                                <h2 className="text-xl font-semibold mt-1">
+                                    <Link
+                                        href={`/articles/${article.id}`}
+                                        className="hover:text-blue-600 transition-colors"
+                                    >
+                                        {article.title}
+                                    </Link>
+                                </h2>
+
+                                {/* Content Preview */}
+                                <p className="text-gray-600 text-sm mt-1">{contentPreview}</p>
+
+                                {/* Metadata */}
+                                <div className="text-xs text-gray-500 mt-2">
+                                    {formattedDate}
+                                </div>
+
+                                {/* Read More */}
+                                <div className="mt-2 flex flex-nowrap justify-end mx-14">
+                                    <Link
+                                        href={`/articles/${article.id}`}
+                                        className="text-blue-600 text-sm hover:underline"
+                                    >
+                                        ادامه مطلب →
+                                    </Link>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        </section>
+    );
+}

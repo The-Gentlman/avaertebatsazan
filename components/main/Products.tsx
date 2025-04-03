@@ -83,7 +83,7 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
     if (!products || products.length === 0) return <p>محصولی بارگذاری نشده است.</p>;
 
     return (
-        <section className="w-full py-16 bg-gradient-to-b from-gray-50 to-white">
+        <section className="w-full py-16 bg-gradient-to-b from-gray-50/50 to-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12">
                     <Title level={2} className="text-gray-800 mb-2 !text-3xl font-bold">

@@ -38,11 +38,6 @@ const NavbarData = {
                     link: "/contact_us",
                     desc: "اطلاعات شرکت "
                 }
-                // {
-                //     name: "مشتریات",
-                //     link: "/clients",
-                //     desc: "We’re hiring"
-                // }
             ]
         },
         {
@@ -50,8 +45,8 @@ const NavbarData = {
             children: [
                 {
                     name: "مقالات",
-                    link: "/blog",
-                    desc: "مقاله های مرتبط"
+                    link: "/articles",
+                    desc: "مقاله های مرتبط با شرکت"
                 },
                 {
                     name: "فایل ها",

@@ -80,7 +80,7 @@ const OurTechnologies = () => {
                 className="space-y-8 p-4 md:p-6 max-w-6xl text-right"
                 dir="rtl"
             >
-                <h2 className="text-center text-2xl md:text-3xl font-bold text-gray-800">
+                <h2 className="text-center text-2xl md:text-3xl font-bold text-gray-800 pb-16">
                     ویژگی‌های آوا ارتباط سازان
                 </h2>
                 {featuresData.map((app, index) => (

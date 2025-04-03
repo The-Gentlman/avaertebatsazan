@@ -7,8 +7,8 @@ const { Title, Paragraph } = Typography;
 
 const AboutLanding = () => {
     return (
-        <section className="py-12 flex justify-center bg-white border-none shadow-none">
-            <div className="max-w-7xl w-fulls sm:px-6 lg:px-8 rounded-2xl shadow-lg mt-24">
+        <section className="py-12 flex justify-center border-none shadow-none">
+            <div className="max-w-7xl w-fulls sm:px-6 lg:px-8 rounded-2xl shadow-lg mt-24 bg-white">
                 <Card className="p-8 border-0">
                     <Row gutter={[16, 16]} justify="center" align="middle">
                         {/* Text Section */}
