@@ -5,8 +5,27 @@ import prisma from "@/lib/prisma";
 import { ProductType } from "@/types";
 import Paragraph from "antd/es/typography/Paragraph";
 
-export default async function ProductsPage() {
-    const products: ProductType[] = await prisma.product.findMany({});
+
+interface ProductsPageProps {
+    searchParams: { category?: string };
+}
+
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+    const category = searchParams.category;
+    let products: ProductType[];
+
+    if (category) {
+        products = await prisma.product.findMany({
+            where: {
+                categoriesIds: {
+                    has: String(category),
+                },
+            },
+        });
+    } else {
+        products = await prisma.product.findMany();
+    }
+
 
     if (!products || products.length === 0) {
         return (

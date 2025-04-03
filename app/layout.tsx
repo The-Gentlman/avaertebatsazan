@@ -130,9 +130,10 @@ export default function RootLayout({
     <html lang="fa">
       <body>
         <Navbar />
-        <section>              <AnimatedBackground
-        />
-          {children}</section>
+        <section>
+          <AnimatedBackground />
+          {children}
+        </section>
         <Footer />
       </body>
     </html>

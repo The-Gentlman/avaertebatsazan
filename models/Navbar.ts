@@ -14,14 +14,39 @@ const NavbarData = {
                     desc: "اطلاعات بیسیم های شرکت"
                 },
                 {
-                    name: "بیسیم",
-                    link: "/payments",
-                    desc: "اطلاعات بیسیم های شرکت"
+                    name: "ضد انفجار",
+                    link: "/products?category=4",
+                    desc: "بیسیم های ضد انفجار"
                 },
                 {
-                    name: "رادیو",
-                    link: "/checkout",
-                    desc: "انواع رادیوها"
+                    name: "دریایی",
+                    link: "/products?category=1",
+                    desc: "بیسیم های دریایی"
+                },
+                {
+                    name: "هوایی",
+                    link: "/products?category=2",
+                    desc: "بیسیم های هوایی"
+                },
+                {
+                    name: "خودرویی",
+                    link: "/products?category=3",
+                    desc: "بیسیم های خودرویی"
+                },
+                {
+                    name: "شرکتی",
+                    link: "/products?category=7",
+                    desc: "بیسیم های شرکتی"
+                },
+                {
+                    name: "شخصی",
+                    link: "/products?category=5",
+                    desc: "بیسیم های شخصی"
+                },
+                {
+                    name: "لوازم جانبی",
+                    link: "/products?category=6",
+                    desc: "لوازم جانبی"
                 }
             ]
         },

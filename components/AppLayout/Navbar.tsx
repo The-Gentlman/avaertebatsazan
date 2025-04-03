@@ -166,9 +166,8 @@ const Navbar = () => {
                                         </button>
                                     )}
                                     {link.children && (
-                                        <div className="absolute top-0 -left-[12rem] transition translate-y-4 invisible opacity-0 group-hover:opacity-100 group-hover:visible animate-short group-hover:transform z-50 min-w-[250px] transform">
+                                        <div className="absolute -left-[180%] top-0 -translate-x-1/2 transition translate-y-4 invisible opacity-0 group-hover:opacity-100 group-hover:visible animate-short group-hover:transform z-50 min-w-[250px]">
                                             <div className="relative top-6 p-2 bg-white rounded-xl shadow-xl w-full flex flex-col z-50">
-                                                <div className="w-10 h-10 bg-white transform rotate-45 absolute top-0 z-0 translate-x-0 rounded-sm"></div>
                                                 {link.children && (
                                                     <div
                                                         className={`grid ${link.children.length > 4
