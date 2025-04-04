@@ -5,21 +5,24 @@
 /* Define the font face for all weights */
 @font-face {
     font-family: "Samim";
-    src: url("/fonts/samim/Samim.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Samim.woff2") format("woff2"),
         url("/fonts/samim/Samim.woff") format("woff");
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: "Samim";
-    src: url("/fonts/samim/Samim-Bold.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Samim-Bold.woff2") format("woff2"),
         url("/fonts/samim/Samim-Bold.woff") format("woff");
     font-weight: 700;
     font-style: normal;
 }
 @font-face {
     font-family: "Samim";
-    src: url("/fonts/samim/Samim-Medium.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Samim-Medium.woff2") format("woff2"),
         url("/fonts/samim/Samim-Medium.woff") format("woff");
     font-weight: 500;
     font-style: normal;
@@ -27,21 +30,24 @@
 
 @font-face {
     font-family: "Samim-FD";
-    src: url("/fonts/samim/Farsi-Digits/Samim-FD.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Farsi-Digits/Samim-FD.woff2") format("woff2"),
         url("/fonts/samim/Farsi-Digits/Samim-FD.woff") format("woff");
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: "Samim-FD";
-    src: url("/fonts/samim/Farsi-Digits/Samim-Bold-FD.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Farsi-Digits/Samim-Bold-FD.woff2") format("woff2"),
         url("/fonts/samim/Farsi-Digits/Samim-Bold-FD.woff") format("woff");
     font-weight: 700;
     font-style: normal;
 }
 @font-face {
     font-family: "Samim-FD";
-    src: url("/fonts/samim/Farsi-Digits/Samim-Medium-FD.woff2") format("woff2"),
+    src:
+        url("/fonts/samim/Farsi-Digits/Samim-Medium-FD.woff2") format("woff2"),
         url("/fonts/samim/Farsi-Digits/Samim-Medium-FD.woff") format("woff");
     font-weight: 500;
     font-style: normal;
@@ -109,6 +115,9 @@ body {
 }
 
 .ant-typography,
+.ant-form-item-required,
+.ant-form-item,
+.ant-col,
 .ant-btn {
     font-family: "Samim";
 }

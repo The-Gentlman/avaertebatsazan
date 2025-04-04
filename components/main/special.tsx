@@ -1,159 +1,112 @@
 "use client";
-import React, { useState } from "react";
-import Image from "next/image";
-import { Button, Skeleton, Typography } from "antd";
-import { FiGrid, FiPackage } from "react-icons/fi";
-import { CategoryType } from "@/types";
-import { useRouter } from "next/navigation";
+
+import Link from "next/link";
+import { Button, Typography, ConfigProvider, Row, Col } from "antd";
 
 const { Title, Paragraph } = Typography;
 
-interface ProductDetailsProps {
-    categories: CategoryType[];
-}
-
-const ProductDetails: React.FC<ProductDetailsProps> = ({ categories }) => {
-    const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
-    const fallbackImage = "/images/main_page/test.jpg";
-    const router = useRouter();
-    const [loading, setLoading] = useState(false);
-
-    const handleClick = () => {
-        setLoading(true);
-        router.push("/products");
-    };
-    if (!categories || categories.length === 0)
-        return (
-            <div className="flex justify-center items-center min-h-[300px] bg-gray-100">
-                <div className="text-center p-8 bg-white rounded-lg shadow-md">
-                    <FiPackage className="text-gray-400 w-16 h-16 mx-auto mb-4" />
-                    <p className="text-gray-600 text-lg">دسته بندی وجود ندارد.</p>
-                </div>
-            </div>
-        );
-
+export default function FinalCTA() {
     return (
-        <section className="w-full bg-gradient-to-b from-gray-50 to-gray-100 py-16">
-            <div className="container mx-auto px-4 max-w-7xl">
-                <div className="text-center mb-12">
-                    <Title level={2} className="inline-flex items-center gap-2 !text-3xl font-bold">
-                        <FiGrid className="text-blue-600" />
-                        دسته بندی محصولات
-                    </Title>
-                    <div className="w-24 h-1 bg-blue-600 mx-auto my-4"></div>
-                    <Paragraph className="max-w-2xl mx-auto text-gray-600">
-                        محصولات ما در دسته‌بندی‌های مختلف برای پاسخگویی به نیازهای متنوع شما طراحی شده‌اند
-                    </Paragraph>
-                </div>
+        <ConfigProvider>
+            <div
+                style={{
+                    position: "relative",
+                    marginTop: "6rem",
+                    overflow: "hidden",
+                    minHeight: "60vh",
+                    backgroundImage: "url('/images/main_page/test.jpg')",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    boxShadow: "0 12px 50px rgba(0,0,0,0.25)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                }}
+            >
+                {/* Dark + blur overlay */}
+                <div
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        background: "rgba(0, 0, 0, 0.6)",
+                        backdropFilter: "blur(4px)",
+                        zIndex: 1,
+                    }}
+                />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    {/* Left side - Featured Image */}
-                    <div className="relative overflow-hidden rounded-2xl shadow-2xl order-2 lg:order-1">
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
-                        <Image
-                            src={fallbackImage}
-                            alt="دسته بندی محصولات"
-                            width={1640}
-                            height={1640}
-                            className="w-full h-full object-cover"
-                        />
-                        <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
-                            <h2 className="text-white text-2xl font-bold mb-4">
-                                برای دیدن محصولات ما بر روی دکمه زیر کلیک کنید
-                            </h2>
+                {/* Subtle glowing overlay */}
+                <div
+                    style={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        background:
+                            "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent 60%)",
+                        zIndex: 1,
+                        animation: "glowMove 15s ease-in-out infinite",
+                    }}
+                />
+
+                {/* Text Content */}
+                <Row justify="center" style={{ zIndex: 2, width: "100%", padding: "0 1rem" }}>
+                    <Col xs={24} md={20} lg={16} style={{ textAlign: "center" }}>
+                        <Title
+                            level={1}
+                            style={{
+                                color: "#fff",
+                                fontWeight: 800,
+                                fontSize: "2.5rem",
+                                marginBottom: "1rem",
+                            }}
+                        >
+                            آماده‌اید قدم بعدی را بردارید؟
+                        </Title>
+                        <Paragraph
+                            style={{
+                                color: "#e0e0e0",
+                                fontSize: "18px",
+                                lineHeight: "1.8",
+                                marginBottom: "2.5rem",
+                            }}
+                        >
+                            تیم ما منتظر همکاری با شماست. همین حالا با ما تماس بگیرید و پروژه‌تان را با اطمینان شروع کنید.
+                        </Paragraph>
+                        <Link href="/contact_us">
                             <Button
                                 type="primary"
                                 size="large"
-                                className="bg-blue-600 hover:bg-blue-700"
-                                onClick={() => router.push("/products")}
+                                style={{
+                                    fontWeight: "bold",
+                                    fontSize: "16px",
+                                    padding: "0 2.5rem",
+                                    height: "3rem",
+                                    borderRadius: "8px",
+                                    transition: "all 0.3s ease",
+                                }}
                             >
-                                مشاهده همه محصولات
+                                تماس با ما
                             </Button>
-                        </div>
-                    </div>
+                        </Link>
+                    </Col>
+                </Row>
 
-                    {/* Right side - Categories Grid */}
-                    <div className="order-1 lg:order-2">
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {categories ? (
-                                categories.map((category) => (
-                                    <div
-                                        key={category.id}
-                                        className="group"
-                                        onMouseEnter={() => setHoveredCategory(category.id)}
-                                        onMouseLeave={() => setHoveredCategory(null)}
-                                    >
-                                        <div className={`
-                                            relative bg-white rounded-xl overflow-hidden shadow-md
-                                            transition-all duration-300 h-48
-                                            ${hoveredCategory === category.id ? 'shadow-xl scale-105' : ''}
-                                        `}>
-                                            {/* Background Overlay */}
-                                            <div className={`
-                                                absolute inset-0 bg-gradient-to-t from-gray-200/90 to-gray-100/20 backdrop-blur-2xl
-                                                transition-opacity duration-300
-                                                ${hoveredCategory === category.id ? 'opacity-90' : 'opacity-0'}
-                                                z-10
-                                            `}></div>
-
-                                            {/* Image */}
-                                            <div className="absolute inset-0 flex items-center justify-center p-4 z-0">
-                                                <Image
-                                                    src={category.image ? `${category.image}` : fallbackImage}
-                                                    alt={category.name}
-                                                    width={200}
-                                                    height={200}
-                                                    className="object-contain max-h-32"
-                                                />
-                                            </div>
-
-                                            {/* Category Name */}
-                                            <div className={`
-                                                absolute bottom-0 inset-x-0 p-3 bg-white/90
-                                                border-t border-gray-100 z-20
-                                                transition-transform duration-300
-                                                ${hoveredCategory === category.id ? 'translate-y-full' : ''}
-                                            `}>
-                                                <h3 className="text-center font-medium truncate">
-                                                    {category.nameFa}
-                                                </h3>
-                                            </div>
-
-                                            {/* Hover Content */}
-                                            <div className={`
-                                                absolute inset-0 flex flex-col items-center justify-center p-4
-                                                opacity-0 transition-opacity duration-300 z-20
-                                                ${hoveredCategory === category.id ? 'opacity-100' : ''}
-                                            `}>
-                                                <h3 className="text-white text-lg font-bold mb-2 text-center">
-                                                    {category.nameFa}
-                                                </h3>
-                                                <Button
-                                                    type="primary"
-                                                    size="large"
-                                                    className="bg-blue-600 hover:bg-blue-700 "
-                                                    onClick={handleClick}
-                                                    loading={loading}
-                                                >
-                                                    مشاهده همه محصولات
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))
-                            ) : (
-                                Array(6).fill(0).map((_, index) => (
-                                    <div key={index} className="bg-white rounded-xl p-4 shadow-md h-48">
-                                        <Skeleton active paragraph={{ rows: 1 }} />
-                                    </div>
-                                ))
-                            )}
-                        </div>
-                    </div>
-                </div>
+                {/* Keyframe animation */}
+                <style jsx>{`
+          @keyframes glowMove {
+            0% {
+              background-position: 0% 0%;
+            }
+            50% {
+              background-position: 100% 100%;
+            }
+            100% {
+              background-position: 0% 0%;
+            }
+          }
+        `}</style>
             </div>
-        </section>
+        </ConfigProvider>
     );
-};
-
-export default ProductDetails;
+}
