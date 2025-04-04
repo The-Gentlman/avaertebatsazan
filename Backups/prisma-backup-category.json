@@ -1,0 +1,60 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Marine",
+      "nameFa": "دریایی",
+      "description": "دستگاه‌هایی که برای استفاده در محیط‌های دریایی و کشتی‌ها طراحی شده‌اند.",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "name": "Aviation",
+      "nameFa": "هوایی",
+      "description": "دستگاه‌هایی که برای ارتباطات در صنعت هوانوردی طراحی شده‌اند.",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "name": "Vehicle",
+      "nameFa": "خودرویی",
+      "description": "دستگاه‌هایی برای ارتباط در خودروها و ناوگان حمل و نقل.",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 4,
+      "name": "Explosion-Proof",
+      "nameFa": "ضد انفجار",
+      "description": "دستگاه‌هایی که برای استفاده در محیط‌های خطرناک و قابل انفجار طراحی شده‌اند.",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 5,
+      "name": "Personal",
+      "nameFa": "شخصی",
+      "description": "قابل حمل برای استفاده روزمره و شخصی.",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 6,
+      "name": "Accessories",
+      "nameFa": "لوازم جانبی",
+      "description": "لوازم جانبی قطعات",
+      "image": null,
+      "isActive": true
+    },
+    {
+      "id": 7,
+      "name": "Company",
+      "nameFa": "شرکتی",
+      "description": "بیسیم هایی که برای دفاتر اداری و شرکت ها طراحی شده اند",
+      "image": null,
+      "isActive": true
+    }
+  ]
+}

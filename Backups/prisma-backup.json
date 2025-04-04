@@ -1,0 +1,897 @@
+{
+  "products": [
+    {
+      "id": 15,
+      "name": "spare13",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/spare13.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.857Z",
+      "updatedAt": "2025-04-03T00:37:27.857Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "IC-A120E",
+      "title": "Top Performance Mobile Airband Radio with Active Noise Cancelling and Bluetooth® Wireless Connectivity",
+      "description": "ICOM IC-A120E یک رادیوی هوایی حرفه‌ای و با دوام است که برای استفاده در وسایل نقلیه طراحی شده است. این دستگاه با امکانات پیشرفته و طراحی مقاوم، عملکردی بی‌نقص در شرایط سخت ارائه می‌دهد.",
+      "type": [
+        "200 channel memory",
+        "Automatic scanning",
+        "Readable display",
+        "Powerful built-in speaker",
+        "Advanced noise cancellation",
+        "Channel spacing 25 and 8.33 kHz",
+        "IP54 certification"
+      ],
+      "brand": "ICOM",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/IC-A120E-front.png",
+        "/uploads/products/IC-A120E-right.png",
+        "/uploads/products/IC-A120E-simple.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.836Z",
+      "updatedAt": "2025-04-03T00:37:27.836Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "1.2 کیلوگرم",
+        "اسکن": "امکانات اسکن VFO و اولویت",
+        "دوام": "مقاومت بالا برای محیط‌های سخت کاری",
+        "حافظه": "200 کانال",
+        "بلندگو": "بلندگوی داخلی و قابلیت اتصال به بلندگوی خارجی",
+        "میکروفون": "دارای میکروفون دستی",
+        "اعلان صوتی": "پشتیبانی از اعلان صوتی برای تنظیمات",
+        "توان خروجی": "36 وات (PEP)",
+        "صفحه نمایش": "صفحه نمایش بزرگ و خوانا با نور پس‌زمینه",
+        "فیلتر نویز": "دارای فیلتر حذف نویز برای صدای واضح‌تر",
+        "حافظه پشتیبان": "سیستم EEPROM بدون نیاز به باتری پشتیبان",
+        "محدوده فرکانس": "118.000–136.992 MHz",
+        "فاصله کانال‌ها": "25 kHz و 8.33 kHz",
+        "ابعاد (ارتفاع × عرض × عمق)": "161 × 45 × 175 میلی‌متر",
+        "قابلیت‌های برنامه‌ریزی": "عملکرد کانال‌های حافظه از طریق برنامه‌ریزی کامپیوتری"
+      },
+      "categoriesIds": [
+        "2"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "IC-M330",
+      "title": "IC-M330 Top Performance Ultra Compact VHF",
+      "description": "ICOM IC-M330 یک رادیوی دریایی کوچک و کارآمد است که برای ارتباطات مطمئن و ایمن در دریا طراحی شده است. این دستگاه با ابعاد جمع‌وجور و عملکرد قدرتمند، انتخابی عالی برای قایق‌ها و کشتی‌های کوچک است.",
+      "type": [
+        "25W output power",
+        "Clear built-in speaker",
+        "Noise cancellation technology",
+        "Private marine channels",
+        "Compact design",
+        "IPX7"
+      ],
+      "brand": "ICOM",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/icm330-front.png",
+        "/uploads/products/icm330-right.png",
+        "/uploads/products/icm330-white.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.842Z",
+      "updatedAt": "2025-04-03T00:37:27.842Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "730 گرم",
+        "حافظه": "کانال‌های دریایی و خصوصی",
+        "بلندگو": "بلندگوی داخلی با صدای شفاف",
+        "حذف نویز": "دارای فناوری حذف نویز",
+        "میکروفون": "دارای میکروفون دستی",
+        "توان خروجی": "25 وات",
+        "صفحه نمایش": "صفحه نمایش LCD روشن و خوانا",
+        "محدوده فرکانس": "156.000–163.425 MHz",
+        "فاصله کانال‌ها": "25 kHz",
+        "ابعاد (ارتفاع × عرض × عمق)": "156.5 × 66.5 × 110.1 میلی‌متر"
+      },
+      "categoriesIds": [
+        "1"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "DM1400",
+      "title": "Motorola DM1400 VHF/UHF – Analog/Digital",
+      "description": "موتورولا DM1400 یک رادیوی دیجیتال دوطرفه قابل اطمینان و کاربردی است که برای مشاغل مختلف از جمله حمل‌ونقل، تولید و ساخت‌وساز طراحی شده است. این دستگاه با پشتیبانی از هر دو حالت آنالوگ و دیجیتال، برای افرادی که به دنبال یک راه‌حل ارتباطی ساده و در عین حال قدرتمند هستند، ایده‌آل است.\r\n\r\nطراحی مقاوم و صنعتی: DM1400 با بدنه مقاوم در برابر شرایط سخت کاری، برای استفاده در محیط‌های صنعتی و پرچالش مناسب است.\r\nکیفیت صدای فوق‌العاده: با فناوری حذف نویز، صداهای واضح و شفاف حتی در محیط‌های پر سر و صدا تضمین شده است.\r\nپشتیبانی از آنالوگ و دیجیتال: به کاربران اجازه می‌دهد که دستگاه را با سیستم‌های قدیمی و جدید ادغام کنند.\r\nکانال‌های قابل برنامه‌ریزی: این رادیو دارای 16 کانال قابل برنامه‌ریزی است که امکان دسترسی سریع به گروه‌ها یا خطوط خاص ارتباطی را فراهم می‌کند.\r\nLED نشانگر وضعیت: وضعیت‌های مختلف مانند ارسال، دریافت و هشدارهای باتری کم از طریق LED نمایش داده می‌شود.\r\nبلندگوی داخلی قدرتمند: صدای خروجی با کیفیت برای ارتباط بهتر، حتی در محیط‌های شلوغ.\r\nبا موتورولا DM1400، شما یک رادیوی قدرتمند و مقرون‌به‌صرفه خواهید داشت که ارتباطات شما را ساده‌تر و کارآمدتر می‌کند.",
+      "type": [
+        "Supports analog and digital",
+        "Advanced noise cancellation",
+        "16 pre-programmed channels",
+        "Powerful built-in speaker",
+        "Durable industrial body",
+        "LED status indicator"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/dm-1400-front.png",
+        "/uploads/products/dm-1400-back.png",
+        "/uploads/products/dm-1400-left.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.845Z",
+      "updatedAt": "2025-04-03T00:37:27.845Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "1.3 کیلوگرم",
+        "حافظه": "قابلیت ذخیره تنظیمات کانال",
+        "بلندگو": "بلندگوی داخلی و اتصال به خارجی",
+        "فناوری": "آنالوگ و دیجیتال",
+        "حذف نویز": "بله، فناوری حذف نویز",
+        "کانال‌ها": "16 کانال",
+        "توان خروجی": "1-25 وات (UHF) و 1-45 وات (VHF)",
+        "صفحه نمایش": "ندارد، دارای LED نشانگر وضعیت",
+        "نوع دستگاه": "رادیوی دیجیتال دوطرفه",
+        "محدوده فرکانس": "VHF (136-174 MHz) و UHF (403-470 MHz)",
+        "ابعاد (ارتفاع × عرض × عمق)": "44 × 169 × 134 میلی‌متر"
+      },
+      "categoriesIds": [
+        "5"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "spare 15",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/spare15.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.857Z",
+      "updatedAt": "2025-04-03T00:37:27.857Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "spear part 2",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/spear_part2.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.858Z",
+      "updatedAt": "2025-04-03T00:37:27.858Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "spear parts",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/Spearpart.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.858Z",
+      "updatedAt": "2025-04-03T00:37:27.858Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "DP4401 EX",
+      "title": "MOTOROLA DP-4401 ATEX VHF Digital Walkie Talkie (136-174 Mhz)",
+      "description": "Motorola DP4401 EX یک رادیوی دیجیتال دوطرفه ضد انفجار از سری رادیوهای DMR است که به طور خاص برای استفاده در محیط‌های خطرناک و انفجاری طراحی شده است. این دستگاه از جدیدترین فناوری‌ها بهره‌مند است و برای افرادی که به ارتباطات ایمن و قابل‌اعتماد در محیط‌های صنعتی و خطرناک نیاز دارند، ایده‌آل است.\r\n\r\nمقاومت در برابر انفجار (ATEX): این رادیو مطابق با استانداردهای ATEX طراحی شده است و می‌تواند در محیط‌های خطرناک و انفجاری به‌طور کامل عمل کند.\r\nمقاوم در برابر آب و گرد و غبار (IP68): این دستگاه با استاندارد IP68 کاملاً ضد آب و گرد و غبار است، به‌طوری‌که در عمق یک متری آب برای مدت طولانی می‌تواند بدون آسیب کار کند.\r\nصفحه نمایش LCD بزرگ و با وضوح بالا: صفحه نمایش با وضوح بالا به شما این امکان را می‌دهد که حتی در شرایط نوری ضعیف نیز به راحتی اطلاعات را مشاهده کنید.\r\nاتصال بلوتوث داخلی: به شما این امکان را می‌دهد که به راحتی از هدست‌های بی‌سیم و دیگر دستگاه‌های بلوتوث برای راحتی بیشتر استفاده کنید.\r\nصدای شفاف و بلندگوی داخلی: دستگاه دارای بلندگوی داخلی با صدای واضح و شفاف است که در شرایط شلوغ نیز کار می‌کند.\r\nباتری با دوام بالا: باتری لیتیومی با ظرفیت 2200 میلی‌آمپرساعتی امکان استفاده طولانی‌مدت را فراهم می‌کند.\r\nحالت اضطراری: دارای دکمه وضعیت اضطراری برای ارسال سیگنال فوری در مواقع بحرانی.\r\nMotorola DP4401 EX برای استفاده در صنایع نفت، گاز، معدن و دیگر محیط‌های خطرناک، یک انتخاب ایده‌آل است که به ارتباطات ایمن و موثر در شرایط سخت کمک می‌کند.",
+      "type": [
+        "Explosion-resistant (ATEX)",
+        "Water and dust resistant",
+        "Built-in Bluetooth connectivity",
+        "Clear sound and speaker",
+        "Emergency mode",
+        "Long-lasting lithium battery"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/dp-4401-front.jpg",
+        "/uploads/products/dp-4401-double.jpg",
+        "/uploads/products/dp-4401-back.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.851Z",
+      "updatedAt": "2025-04-03T00:37:27.851Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "300 گرم",
+        "باتری": "باتری لیتیومی 2200 میلی‌آمپرساعتی",
+        "بلندگو": "بلندگوی داخلی با صدای شفاف",
+        "فناوری": "DMR (Digital Mobile Radio)",
+        "ویژگی خاص": "حالت اضطراری و پشتیبانی از اسکن خودکار",
+        "کانال‌ها": "1000 کانال",
+        "توان خروجی": "1-5 وات (UHF) و 1-5 وات (VHF)",
+        "صفحه نمایش": "صفحه نمایش LCD بزرگ با وضوح بالا",
+        "نوع دستگاه": "رادیوی دیجیتال دوطرفه ضد انفجار",
+        "اتصال بلوتوث": "بله",
+        "محدوده فرکانس": "UHF (403–527 MHz) و VHF (136–174 MHz)",
+        "ضد آب و گرد و غبار": "مقاوم در برابر آب و گرد و غبار (IP68)",
+        "مقاومت در برابر انفجار": "مقاوم در برابر شرایط خطرناک و انفجاری (ATEX)",
+        "ابعاد (ارتفاع × عرض × عمق)": "144 × 59 × 39 میلی‌متر"
+      },
+      "categoriesIds": [
+        "4"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "DP-1400",
+      "title": "MOTOTRBO™ DP1400 Analogue / Digital Mobile Radio",
+      "description": "تراموا. رادیوی همراه MOTOTRBO™ DP1400 راه‌حلی مطمئن و مقرون به صرفه است که تیم شما را در ارتباط نگه می‌دارد تا با حداکثر کارایی و ایمنی بتوانند با یکدیگر ارتباط برقرار کرده، هماهنگ شوند و همکاری کنند. DM1400 به گونه‌ای طراحی شده که رانندگان می‌توانند بدون حواس‌پرتی از آن استفاده کنند.\r\nاین رادیوی همراه که قابلیت کارکرد آنالوگ و دیجیتال را دارد، تمامی مزایای فناوری نوین را در اختیار شما قرار می‌دهد - از کیفیت صدای برتر گرفته تا محدوده پوشش گسترده‌تر. علاوه بر این، با ویژگی‌های پیشرفته تجاری MOTOTRBO™ سازگار است، از جمله قابلیت قطع انتقال (فقط در حالت دریافت) برای اولویت‌بندی ارتباطات ضروری.\r\nنسخه تمام آنالوگ DM1400 این امکان را به شما می‌دهد که هر زمان که مناسب دیدید، با نصب یک بسته نرم‌افزاری ساده، دستگاه خود را به نسخه دیجیتال ارتقا دهید. DM1400 علاوه بر سهولت استفاده، ارتباطی شفاف را برای بالاترین بازدهی در عملیات شما فراهم می‌کند. شرکت موتورولا همچنین مدل MOTOTRBO™ DM1600 را با صفحه نمایش حروفی-عددی عرضه می‌کند.",
+      "type": [
+        "Wireless vehicle",
+        "Text message sending capability",
+        "Compatible with radio management",
+        "Numeric display",
+        "IP54 certification"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/motorola-dp1400-front.jpg",
+        "/uploads/products/motorola-dp1400-side.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.853Z",
+      "updatedAt": "2025-04-03T00:37:27.853Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "1.3 kg",
+        "اعلان صوتی": "Yes",
+        "توان خروجی": "1-25W, 25-45W (VHF); 1-25W, 25-40W (UHF)",
+        "قطع انتقال": "Yes",
+        "بلندگوی داخلی": "Yes",
+        "محدوده فرکانس": "VHF (136-174 MHz); UHF (403-470 MHz)",
+        "فناوری دیجیتال": "Yes",
+        "تعداد کانال‌ها": "16",
+        "فاصله کانال‌ها": "12.5, 20, 25",
+        "ابعاد (ارتفاع × عرض × عمق)": "44 x 169 x 134 mm"
+      },
+      "categoriesIds": [
+        "5"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Spare-Motorola",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/motorola_spare.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.855Z",
+      "updatedAt": "2025-04-03T00:37:27.855Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Back Body",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/Motorola-back.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.855Z",
+      "updatedAt": "2025-04-03T00:37:27.855Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "spare",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/spare.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.856Z",
+      "updatedAt": "2025-04-03T00:37:27.856Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "spare 8",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/spare8.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.856Z",
+      "updatedAt": "2025-04-03T00:37:27.856Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "SLR 5500",
+      "title": "MOTOTRBO SLR 5500 Two-Way Radio Repeater",
+      "description": "Motorola MOTOTRBO SLR 5500 یک ایستگاه پایه دیجیتال رادیویی با فناوری DMR است که برای ایجاد ارتباطات قدرتمند و پایدار در محیط‌های کاری صنعتی و تجاری طراحی شده است. این دستگاه با طراحی مقاوم، توان خروجی بالا و قابلیت‌های مدیریتی پیشرفته، برای ایجاد یک شبکه ارتباطی مؤثر و قابل اعتماد بسیار مناسب است.\r\n\r\nتوان خروجی 50 وات: این ایستگاه پایه با توان خروجی 50 وات قدرت ارسال سیگنال‌های واضح و پایدار را حتی در مسافت‌های طولانی فراهم می‌آورد.\r\nمقاوم در برابر آب و گرد و غبار (IP65): با استاندارد IP65، این دستگاه می‌تواند در برابر گرد و غبار و آب مقاوم باشد و در شرایط سخت و محیط‌های صنعتی به راحتی کار کند.\r\nپشتیبانی از سیستم‌های دوبل و تک‌کاناله: ایستگاه پایه SLR 5500 قابلیت پشتیبانی از سیستم‌های دوبل و تک‌کاناله را دارد که برای استفاده‌های متنوع و ارتقای سیستم‌های موجود ایده‌آل است.\r\nمدیریت و برنامه‌ریزی از راه دور: این دستگاه به شما امکان می‌دهد که تنظیمات و مدیریت شبکه را از راه دور انجام دهید، که به صرفه‌جویی در زمان و منابع کمک می‌کند.\r\nبلندگوی داخلی با صدای بلند: بلندگوی این دستگاه به شما این امکان را می‌دهد که در شرایط شلوغ و پر سر و صدا نیز ارتباطات واضح و شفاف داشته باشید.\r\nMotorola MOTOTRBO SLR 5500 برای کسب‌وکارهایی که به یک ایستگاه پایه رادیویی قدرتمند، مقاوم و قابل اعتماد نیاز دارند، انتخابی عالی است.",
+      "type": [
+        "50W output power",
+        "Water and dust resistant",
+        "Supports duplex and simplex systems",
+        "Remote management",
+        "Built-in speaker with loud sound"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/product-slr5000-front.jpg",
+        "/uploads/products/product-slr5000-back.jpg",
+        "/uploads/products/product-slr5000-left.jpg",
+        "/uploads/products/product-slr5000-right.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.850Z",
+      "updatedAt": "2025-04-03T00:37:27.850Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "3.5 کیلوگرم",
+        "بلندگو": "بلندگوی داخلی با صدای بلند",
+        "فناوری": "DMR (Digital Mobile Radio)",
+        "ویژگی خاص": "پشتیبانی از سیستم‌های دوبل و تک‌کاناله، مدیریت و برنامه‌ریزی از راه دور",
+        "کانال‌ها": "1000 کانال",
+        "توان خروجی": "50 وات",
+        "صفحه نمایش": "ندارد",
+        "نوع دستگاه": "ایستگاه پایه دیجیتال رادیویی",
+        "محدوده فرکانس": "VHF (136–174 MHz) و UHF (403–527 MHz)",
+        "مقاومت در برابر آب": "مقاوم در برابر گرد و غبار و شرایط سخت (IP65)",
+        "ابعاد (ارتفاع × عرض × عمق)": "44 × 230 × 180 میلی‌متر"
+      },
+      "categoriesIds": [
+        "7"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "DP4801e",
+      "title": "Motorola DP4801e - MOTOTRBO Digital Two Way Radio",
+      "description": "Motorola DP4801e یک رادیوی دیجیتال دوطرفه پیشرفته است که به فناوری DMR مجهز است و برای استفاده در محیط‌های صنعتی و تجاری طراحی شده است. این دستگاه با طراحی مقاوم، ویژگی‌های پیشرفته و امکانات ارتباطی گسترده، ارتباطات ایمن و موثر را در شرایط سخت فراهم می‌کند.\r\n\r\nصفحه نمایش رنگی با وضوح بالا: صفحه نمایش رنگی و با وضوح بالا اطلاعات واضح و دقیق را به شما نمایش می‌دهد و استفاده از آن را حتی در شرایط نوری ضعیف آسان می‌کند.\r\nتوان خروجی 5 وات: توان خروجی بالای این دستگاه، امکان ارسال سیگنال‌های واضح و بلند را در مسافت‌های دور فراهم می‌آورد.\r\nمقاوم در برابر گرد و غبار و آب (IP68): این دستگاه با استاندارد IP68 ضد آب و مقاوم در برابر گرد و غبار است، که آن را برای استفاده در محیط‌های دشوار و شرایط بد جوی ایده‌آل می‌کند.\r\nاتصال بلوتوث داخلی: قابلیت اتصال به دستگاه‌های بلوتوثی مانند هدست‌ها و میکروفن‌های بی‌سیم برای راحتی بیشتر در ارتباطات.\r\nپشتیبانی از موقعیت یابی GPS: این دستگاه از فناوری موقعیت یابی GPS پشتیبانی می‌کند که برای ردیابی موقعیت‌های جغرافیایی در زمان واقعی مفید است.\r\nپیام‌رسانی متنی: قابلیت ارسال و دریافت پیام‌های متنی برای ارتباطات سریع و کارآمد بدون نیاز به تماس صوتی.\r\nMotorola DP4801e انتخابی عالی برای کسب‌وکارها و سازمان‌هایی است که به ارتباطات پیشرفته و مقاوم در برابر شرایط سخت نیاز دارند.",
+      "type": [
+        "High-resolution color display",
+        "5W output power",
+        "Water and dust resistant",
+        "Built-in Bluetooth connectivity",
+        "GPS tracking",
+        "Text messaging"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/Motorola-DP4801e-front.jpg",
+        "/uploads/products/Motorola-DP4801e-side.jpg",
+        "/uploads/products/Motorola-DP4801e-top.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.848Z",
+      "updatedAt": "2025-04-03T00:37:27.848Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "295 گرم",
+        "بلندگو": "بلندگوی داخلی با صدای شفاف و بلند",
+        "فناوری": "DMR (Digital Mobile Radio)",
+        "ویژگی خاص": "پشتیبانی از موقعیت یابی GPS و پیام‌رسانی متنی",
+        "کانال‌ها": "1000 کانال",
+        "توان خروجی": "1-5 وات (UHF) و 1-5 وات (VHF)",
+        "صفحه نمایش": "صفحه نمایش رنگی با وضوح بالا",
+        "نوع دستگاه": "رادیوی دیجیتال دوطرفه پیشرفته",
+        "اتصال بلوتوث": "بله",
+        "محدوده فرکانس": "UHF (403–527 MHz) و VHF (136–174 MHz)",
+        "مقاومت در برابر آب": "مقاوم در برابر گرد و غبار و شرایط سخت (IP68)",
+        "ابعاد (ارتفاع × عرض × عمق)": "134 × 60 × 41 میلی‌متر"
+      },
+      "categoriesIds": [
+        "4"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "IC-A110",
+      "title": "Icom IC-A110 VHF 118.000-136.975 MHz Aircraft Air Band Mobile Transceiver",
+      "description": "ایستگاه رادیویی ICOM IC-A110 یکی از بهترین گزینه‌ها برای ارتباطات هوایی است که به طور خاص برای نصب در وسایل نقلیه طراحی شده است. این دستگاه با قابلیت‌های پیشرفته و طراحی مقاوم، برای استفاده در محیط‌های چالش‌برانگیز ایده‌آل است. ویژگی‌های برجسته این محصول شامل موارد زیر است:\r\n\r\nبلندگوی جلو نصب‌شده: صدای شفاف و قوی برای برقراری ارتباطات موثر.\r\nقابلیت انتخاب کانال با دکمه چرخان: امکان تغییر سریع و آسان کانال‌ها.\r\nذخیره‌سازی نام کانال‌های حافظه: دسترسی سریع به کانال‌های ذخیره‌شده برای کاربردهای فوری.\r\nعملکرد عالی در شرایط دمایی سخت: عملکرد قابل اعتماد حتی در سرمای شدید.\r\nامکانات پیشرفته مانند اسکن خودکار: سهولت در مدیریت ارتباطات.\r\nرادیو IC-A110 یک راه‌حل کارآمد و قابل اطمینان برای خلبانان و تیم‌های زمینی است که نیاز به ارتباط بی‌وقفه و قابل اطمینان دارند.",
+      "type": [
+        "Airborne wireless",
+        "Installable on any type of vehicle",
+        "Ability to store channel names in memory",
+        "Usable in extreme cold"
+      ],
+      "brand": "ICOM",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/ic-a110-front.jpg",
+        "/uploads/products/ic-a110-left.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.809Z",
+      "updatedAt": "2025-04-03T00:37:27.809Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "اسکن": "امکانات اسکن VFO و اولویت",
+        "دوام": "مقاومت عالی در محیط‌های سخت کاری",
+        "حافظه": "20 کانال",
+        "میکروفون": "دارای میکروفون دستی",
+        "توان خروجی": "36 وات (PEP)",
+        "حافظه پشتیبان": "سیستم EEPROM بدون نیاز به باتری پشتیبان",
+        "فاصله کانال‌ها": "25 kHz و 8.33 kHz",
+        "ابعاد (ارتفاع × عرض × عمق)": "50 × 150 × 180 میلی‌متر",
+        "قابلیت‌های برنامه‌ریزی": "عملکرد فقط کانال‌های حافظه از طریق برنامه‌ریزی کامپیوتری"
+      },
+      "categoriesIds": [
+        "2"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "IC-M73",
+      "title": "IC-M73 Slim, Stylish, Powerful VHF with Professional Features",
+      "description": "ICOM IC-M73 یک رادیوی دستی دریایی حرفه‌ای است که برای استفاده در شرایط مختلف دریایی طراحی شده است. این دستگاه با ابعاد جمع‌وجور و طراحی مقاوم، برای کاربران نیازمند ارتباطات اضطراری و روزمره در دریا ایده‌آل است.\r\n\r\nمقاوم در برابر آب (IPX7): این رادیو با استاندارد ضد آب IPX7 طراحی شده است، به‌طوری‌که می‌تواند در عمق یک متری آب به مدت 30 دقیقه بدون آسیب‌دیدگی کار کند.\r\nصفحه نمایش LCD بزرگ: صفحه نمایش این دستگاه اطلاعات واضح و خوانا را در هر شرایطی نمایش می‌دهد.\r\nتوان خروجی 6 وات: توان خروجی بالا برای ارسال پیام‌های واضح و قابل شنیدن در فواصل دور در دریا.\r\nباتری لیتیومی با دوام: باتری قدرتمند 1800 میلی‌آمپرساعتی امکان استفاده طولانی‌مدت را فراهم می‌کند.\r\nویژگی SOS: در مواقع اضطراری، این رادیو به شما امکان ارسال پیام اضطراری به طور خودکار را می‌دهد.\r\nحذف نویز: فناوری حذف نویز موجود در دستگاه به شما کمک می‌کند تا صدای شفاف و بدون مزاحمت در محیط‌های شلوغ دریایی داشته باشید.\r\nICOM IC-M73 بهترین انتخاب برای افرادی است که به دنبال یک رادیوی دریایی دستی با قابلیت‌های پیشرفته و عملکرد بالا در شرایط مختلف هستند.",
+      "type": [
+        "Water resistance (IPX7)",
+        "Output power 6 watts",
+        "SOS emergency feature",
+        "Lithium battery with durability",
+        "Advanced noise cancellation"
+      ],
+      "brand": "ICOM",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/IC-M73.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.854Z",
+      "updatedAt": "2025-04-03T00:37:27.854Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "وزن": "270 گرم",
+        "باتری": "باتری لیتیومی 1800 میلی‌آمپرساعتی",
+        "بلندگو": "بلندگوی داخلی با صدای شفاف",
+        "فناوری": "آنالوگ",
+        "حذف نویز": "دارای فناوری حذف نویز",
+        "ویژگی خاص": "دارای عملکرد SOS برای اضطراری",
+        "کانال‌ها": "سازگار با کانال‌های دریایی و خصوصی",
+        "توان خروجی": "6 وات (PEP)",
+        "صفحه نمایش": "صفحه نمایش LCD بزرگ و خوانا",
+        "نوع دستگاه": "رادیوی دریایی دستی",
+        "محدوده فرکانس": "156.000–163.425 MHz",
+        "مقاومت در برابر آب": "مقاوم در برابر آب (IPX7)",
+        "ابعاد (ارتفاع × عرض × عمق)": "129 × 59 × 34 میلی‌متر"
+      },
+      "categoriesIds": [
+        "1"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "1400-body",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/1400-body.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.858Z",
+      "updatedAt": "2025-04-03T00:37:27.858Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "BNC-Contactor",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/BNC-contactor.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.859Z",
+      "updatedAt": "2025-04-03T00:37:27.859Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Body",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/body.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.859Z",
+      "updatedAt": "2025-04-03T00:37:27.859Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Contactor",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/contactor.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.860Z",
+      "updatedAt": "2025-04-03T00:37:27.860Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Di Cost",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/dicost.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.860Z",
+      "updatedAt": "2025-04-03T00:37:27.860Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Cover",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/full-cover.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.861Z",
+      "updatedAt": "2025-04-03T00:37:27.861Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "PMLN5072 MRoTRBO Rear",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/MotoTRBO-Rear_Accessory-Connector-PMLN5072.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.861Z",
+      "updatedAt": "2025-04-03T00:37:27.861Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "N-Contactor Hilax",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/n-contactor-hilax.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.862Z",
+      "updatedAt": "2025-04-03T00:37:27.862Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "PL-259",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/PL-259-contactor.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.863Z",
+      "updatedAt": "2025-04-03T00:37:27.863Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "PL-hilax",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/PL-contactor-hilax.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.864Z",
+      "updatedAt": "2025-04-03T00:37:27.864Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "کابل مخصوص تونل",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/tunnel-special.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.870Z",
+      "updatedAt": "2025-04-03T00:37:27.870Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Heliax",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/Heliax1-2-hilax.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.871Z",
+      "updatedAt": "2025-04-03T00:37:27.871Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "RG-213",
+      "title": null,
+      "description": "",
+      "type": [],
+      "brand": "Unknown",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/RG-213-quacsial.png"
+      ],
+      "createdAt": "2025-04-03T00:37:27.870Z",
+      "updatedAt": "2025-04-03T00:37:27.870Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": null,
+      "categoriesIds": [
+        "6"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "DM4601e",
+      "title": "MOTOTRBO™ DM4600 / DM4601 Mobile Two-way Radio",
+      "description": "موتورولا DM4601e یکی از پیشرفته‌ترین و کامل‌ترین رادیوهای دیجیتال دوطرفه از سری DMR است که برای سازمان‌ها و کسب‌وکارهای حرفه‌ای طراحی شده است. این دستگاه با امکانات گسترده، کیفیت بالای صدا و قابلیت‌های پیشرفته، ارتباطات بی‌نقص را حتی در شرایط سخت تضمین می‌کند.\r\n\r\nپشتیبانی از حالت آنالوگ و دیجیتال: این دستگاه امکان سازگاری با سیستم‌های قدیمی آنالوگ و شبکه‌های دیجیتال پیشرفته را فراهم می‌کند.\r\nصفحه نمایش رنگی و پیشرفته: نمایشگر تمام‌رنگی این دستگاه اطلاعات مهم، مخاطبین و وضعیت کانال را با وضوح بالا نمایش می‌دهد.\r\nبلوتوث داخلی: امکان اتصال به هدست‌های بی‌سیم و سایر دستگاه‌های بلوتوث برای راحتی بیشتر.\r\nGPS داخلی: موقعیت‌یابی دقیق و مدیریت بهتر تیم‌ها از طریق سیستم GPS داخلی.\r\nصدای شفاف و واضح: با فناوری حذف نویز پیشرفته، صداهای ارسالی و دریافتی حتی در محیط‌های پر سر و صدا کاملاً شفاف خواهند بود.\r\nطراحی مقاوم صنعتی: بدنه‌ای مقاوم برای استفاده در محیط‌های سخت و شرایط کاری دشوار.\r\nظرفیت کانال بالا: با داشتن 1000 کانال، این دستگاه امکان مدیریت تعداد زیادی از خطوط ارتباطی را فراهم می‌کند.\r\nاسکن پیشرفته: امکاناتی مانند اسکن اولویت‌دار و جستجوی سریع کانال برای ارتباطات موثرتر.\r\nموتورولا DM4601e انتخابی ایده‌آل برای سازمان‌هایی است که نیاز به یک سیستم ارتباطی قدرتمند و قابل اعتماد دارند.",
+      "type": [
+        "Full-color display",
+        "Supports Bluetooth and GPS",
+        "Clear sound and noise cancellation",
+        "1000 channel memory",
+        "Supports analog and digital",
+        "Durable industrial design",
+        "Advanced scanning"
+      ],
+      "brand": "MOTOROLA",
+      "quantity": 0,
+      "price": 0,
+      "images": [
+        "/uploads/products/dm4601e-front.jpg",
+        "/uploads/products/dm4601e-side.jpg"
+      ],
+      "createdAt": "2025-04-03T00:37:27.847Z",
+      "updatedAt": "2025-04-03T00:37:27.847Z",
+      "isActive": true,
+      "isAvailable": true,
+      "data": null,
+      "details": {
+        "GPS": "داخلی",
+        "وزن": "1.3 کیلوگرم",
+        "حافظه": "قابلیت ذخیره تنظیمات و مخاطبین",
+        "بلندگو": "داخلی با صدای شفاف، اتصال به بلندگوی خارجی",
+        "فناوری": "آنالوگ و دیجیتال (DMR)",
+        "حذف نویز": "بله، فناوری حذف نویز پیشرفته",
+        "کانال‌ها": "1000 کانال",
+        "توان خروجی": "1-25 وات (UHF) و 1-45 وات (VHF)",
+        "صفحه نمایش": "تمام رنگی با وضوح بالا",
+        "نوع دستگاه": "رادیوی دیجیتال دوطرفه",
+        "اتصال بلوتوث": "بله",
+        "محدوده فرکانس": "VHF (136-174 MHz) و UHF (403-527 MHz)",
+        "ابعاد (ارتفاع × عرض × عمق)": "44 × 169 × 134 میلی‌متر"
+      },
+      "categoriesIds": [
+        "7"
+      ]
+    }
+  ]
+}
