@@ -11,7 +11,7 @@ interface ProductsPageProps {
 }
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-    const category = await searchParams.category;
+    const category = searchParams.category;
     let products: ProductType[];
 
     if (category) {

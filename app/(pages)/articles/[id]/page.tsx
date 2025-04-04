@@ -7,21 +7,19 @@ import { formatDistanceToNow } from 'date-fns';
 import Image from "next/image";
 import { faIR } from 'date-fns/locale';
 
-interface PostProps {
-    params: { id: string };
+interface ArticlePageProps {
+    params: {
+        id: string;
+    };
 }
 
-export default async function ArticlePage({ params }: PostProps) {
-    const { id } = await params;
+export default async function ArticlePage({ params }: ArticlePageProps) {
+    const { id } = params;
 
-    if (!id) {
-        return notFound();
-    }
+    if (!id) return notFound();
 
     const postId = Number(id);
-    if (isNaN(postId)) {
-        return notFound();
-    }
+    if (isNaN(postId)) return notFound();
 
     const article = await prisma.post.findUnique({
         where: { id: postId },
@@ -40,6 +38,7 @@ export default async function ArticlePage({ params }: PostProps) {
             </div>
         );
     }
+
     const products = await prisma.product.findMany({
         where: {
             categoriesIds: {
@@ -49,37 +48,26 @@ export default async function ArticlePage({ params }: PostProps) {
     });
 
     const formattedDate = article.createdAt
-        ? formatDistanceToNow(new Date(article.createdAt), { addSuffix: true, locale: faIR })
+        ? formatDistanceToNow(new Date(article.createdAt), {
+            addSuffix: true,
+            locale: faIR,
+        })
         : '';
 
     const formattedContent = article.content
-        ? article.content.split('\n').map((paragraph: any, index: number) => (
-            <p key={index} className="mb-4">{paragraph}</p>
+        ? article.content.split('\n').map((paragraph, index) => (
+            <p key={index} className="mb-4">
+                {paragraph}
+            </p>
         ))
         : null;
-
-
 
     return (
         <section className="bg-gray-50 pt-16 pb-20 min-h-screen">
             <div className="max-w-4xl mx-auto px-4 py-8">
                 {/* Article Header with Better Gradient Background */}
                 <div className="relative rounded-xl overflow-hidden shadow-2xl mb-10">
-                    {article.imageUrl ? (
-                        <div className="relative w-full h-64 md:h-80">
-                            <Image
-                                src={article.imageUrl}
-                                alt={article.title || "Article featured image"}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 800px"
-                                className="object-cover"
-                                priority
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                        </div>
-                    ) : (
-                        <div className="h-48 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600"></div>
-                    )}
+                    <div className="h-48 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600"></div>
                     <div className="absolute bottom-0 w-full p-6 md:p-8">
                         <h1 className="text-white text-2xl md:text-4xl font-bold leading-tight">
                             {article.title}
@@ -109,7 +97,7 @@ export default async function ArticlePage({ params }: PostProps) {
                 {/* Tags if available */}
                 {article.tags && (
                     <div className="mt-10 flex flex-wrap gap-2">
-                        {article.tags.split(',').map((tag: any, index: number) => (
+                        {article.tags.map((tag: any, index: number) => (
                             <span key={index} className="px-3 py-1 bg-blue-50 text-blue-600 text-sm rounded-full">
                                 {tag.trim()}
                             </span>

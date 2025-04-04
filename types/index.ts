@@ -61,6 +61,7 @@ export type PostType = {
     id: number;
     title: string;
     content: string;
+    tags: Array<string>;
     published: boolean;
     category: CategoryType | null;
     categoryId: number | null;
