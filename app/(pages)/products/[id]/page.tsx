@@ -140,6 +140,7 @@ export default async function ProductPage({ params }: ProductProps) {
                                     type="primary"
                                     block
                                     size="large"
+                                    href="/contact_us"
                                     className="bg-blue-600 hover:bg-blue-700 h-12 text-lg font-samim"
                                 >
                                     برای اطلاع از محصول تماس بگیرید
