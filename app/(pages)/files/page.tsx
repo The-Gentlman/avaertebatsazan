@@ -79,6 +79,8 @@ export default async function FilesDownload() {
                                     <Button
                                         type="primary"
                                         shape="round"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         href={file.filePath || ""}
                                         className="bg-gradient-to-r from-blue-500 to-blue-700 border-none hover:from-blue-600 hover:to-blue-800 text-white"
                                     >

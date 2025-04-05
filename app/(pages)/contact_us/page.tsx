@@ -1,3 +1,4 @@
+import '@ant-design/v5-patch-for-react-19';
 import { ContactForm } from "@/components/contact";
 import ContactComponent from "@/components/contact/Contact";
 import React from "react";

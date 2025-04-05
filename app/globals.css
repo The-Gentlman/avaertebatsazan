@@ -119,6 +119,8 @@ body {
 .ant-select-selection-search-input,
 .ant-select-selection-item,
 .ant-select-selection-placeholder,
+.ant-notification-notice-message,
+.ant-notification-notice-description,
 .ant-col,
 .ant-btn {
     font-family: "Samim";
