@@ -6,6 +6,7 @@ import metaConfig from "@/config/meta";
 import { getUrl } from "@/lib/utils";
 import Footer from "@/components/AppLayout/Footer";
 import AnimatedBackground from "@/components/AppLayout/AnimatedBackground";
+import ContactButton from '@/components/AppLayout/Contact';
 
 export const metadata: Metadata = {
   title: {
@@ -135,6 +136,7 @@ export default function RootLayout({
           <AnimatedBackground />
           {children}
         </section>
+        <ContactButton />
         <Footer />
       </body>
     </html>

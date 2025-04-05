@@ -13,41 +13,25 @@ const { Title, Text } = Typography;
 const FeaturesSection = () => {
     const features = [
         {
-            icon: (
-                <UserOutlined
-                    style={{ fontSize: "2.5rem", color: "#1890ff" }}
-                />
-            ),
+            icon: <UserOutlined style={{ fontSize: "2.5rem", color: "#1890ff" }} />,
             title: "خدمات مشتریان",
             description:
                 "تیم پشتیبانی آوا ارتباط سازان همواره آماده ارائه راهنمایی و پاسخ به سوالات شما در زمینه استفاده و نگهداری از بی‌سیم‌ها است."
         },
         {
-            icon: (
-                <ToolOutlined
-                    style={{ fontSize: "2.5rem", color: "#1890ff" }}
-                />
-            ),
+            icon: <ToolOutlined style={{ fontSize: "2.5rem", color: "#1890ff" }} />,
             title: "تعمیرات تخصصی",
             description:
                 "با بهره‌گیری از تجهیزات پیشرفته و تیم فنی مجرب، تمامی خدمات تعمیر بی‌سیم‌ها به صورت تضمینی ارائه می‌شود."
         },
         {
-            icon: (
-                <ShopOutlined
-                    style={{ fontSize: "2.5rem", color: "#1890ff" }}
-                />
-            ),
+            icon: <ShopOutlined style={{ fontSize: "2.5rem", color: "#1890ff" }} />,
             title: "فروش بی‌سیم",
             description:
                 "انواع بی‌سیم‌های با کیفیت بالا و مناسب برای تمامی کاربردها را از آوا ارتباط سازان خریداری کنید."
         },
         {
-            icon: (
-                <SafetyOutlined
-                    style={{ fontSize: "2.5rem", color: "#1890ff" }}
-                />
-            ),
+            icon: <SafetyOutlined style={{ fontSize: "2.5rem", color: "#1890ff" }} />,
             title: "گارانتی معتبر",
             description:
                 "تمامی محصولات ارائه شده دارای گارانتی رسمی آوا ارتباط سازان هستند تا خیال شما از بابت کیفیت راحت باشد."
@@ -55,52 +39,29 @@ const FeaturesSection = () => {
     ];
 
     return (
-        <section className="flex flex-col items-center justify-center bg-white/50 py-40 pb-32"
-        >
+        <section className="bg-white/50 py-20 px-4 sm:px-6 lg:px-12 text-center">
             <Title
                 level={3}
-                style={{ marginBottom: "8px" }}
-                className="pb-8 text-center font-bold font-samimFd"
+                className="font-bold font-samimFd text-xl sm:text-2xl md:text-3xl pb-4"
             >
                 آوا ارتباط سازان همراه شما
             </Title>
-            <Text
-                style={{
-                    marginBottom: "24px"
-                }}
-                className="w-full text-center"
-            >
-                آوا ارتباط سازان ارائه‌دهنده بهترین خدمات فروش، تعمیر و گارانتی
-                بی‌سیم در ایران.
+            <Text className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto pb-10 block">
+                آوا ارتباط سازان ارائه‌دهنده بهترین خدمات فروش، تعمیر و گارانتی بی‌سیم در ایران.
             </Text>
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-                    gap: "20px",
-                    width: "100%",
-                    backgroundColor: "transparent"
-                }}
-            >
+
+            {/* Grid layout, but 1 item per row on mobile */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {features.map((feature, index) => (
                     <div
                         key={index}
-                        style={{
-                            textAlign: "center",
-                            backgroundColor: "#ffffff",
-                            padding: "40px 20px",
-                            borderRadius: "10px",
-                            margin: "20px 20px",
-                            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-                            minHeight: "250px",
-                            fontFamily: "samim"
-                        }}
+                        className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center space-y-4 min-h-[240px]"
                     >
-                        {feature.icon}
-                        <Title level={4} style={{ marginTop: "10px" }}>
+                        <div className="text-blue-500 text-4xl">{feature.icon}</div>
+                        <Title level={4} className="!text-lg font-semibold">
                             {feature.title}
                         </Title>
-                        <Text style={{ color: "#555", }}>
+                        <Text className="text-gray-600 text-sm leading-relaxed">
                             {feature.description}
                         </Text>
                     </div>

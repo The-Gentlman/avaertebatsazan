@@ -15,6 +15,9 @@ import {
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
+import { Typography } from "antd";
+
+const { Title } = Typography;
 
 const featuresData = [
     {
@@ -79,9 +82,16 @@ const OurTechnologies = () => {
                 className="space-y-8 p-4 md:p-6 max-w-6xl text-right"
                 dir="rtl"
             >
-                <h2 className="text-center text-2xl md:text-3xl font-bold text-gray-800 pb-16">
-                    ویژگی‌های آوا ارتباط سازان
-                </h2>
+                <div className="text-center mb-12">
+                    <Title level={2} className="text-gray-800 mb-2 !text-3xl font-bold">
+                        خدمات شرکت
+                    </Title>
+                    <div className="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                    <p className="text-gray-500 max-w-2xl mx-auto">
+                        مجموعه ای از بهترین محصولات ما با کیفیت بالا و قیمت مناسب
+                    </p>
+                </div>
+
                 {featuresData.map((app, index) => (
                     <AnimatedFeature
                         key={app.name}

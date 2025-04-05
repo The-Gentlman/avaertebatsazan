@@ -70,7 +70,6 @@ const Footer: React.FC = () => {
                     </div>
                 </Col>
 
-                {/* Licenses */}
 
             </Row>
 
@@ -132,6 +131,7 @@ const Footer: React.FC = () => {
                         </a>
                     </Space>
                 </Col>
+                {/* Licenses */}
                 <Col xs={24} md={8}>
                     <Title
                         level={4}
@@ -144,7 +144,7 @@ const Footer: React.FC = () => {
                     >
                         گواهینامه ها
                     </Title>
-                    <Row gutter={[16, 16]} justify="center" className="gap-4">
+                    <Row gutter={[16, 16]} justify="center" className="sm:gap-8 sm:mx-8">
                         {licenses.map((license, index) => (
                             <Col key={index} xs={6} md={6}>
                                 <Image
@@ -152,7 +152,7 @@ const Footer: React.FC = () => {
                                     alt={license.alt}
                                     width={500}
                                     height={500}
-                                    className="h-20 w-auto rounded-md"
+                                    className="h-14 max-w-fit rounded-md"
                                 />
                             </Col>
                         ))}

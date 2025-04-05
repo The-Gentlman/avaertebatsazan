@@ -21,6 +21,7 @@ export default function FinalCTA() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    zIndex: 50
                 }}
             >
                 {/* Dark + blur overlay */}

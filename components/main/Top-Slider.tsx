@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Spin } from "antd";
+import { AiFillCaretRight, AiFillCaretLeft } from "react-icons/ai";
 
 const TopSlider = () => {
     const slides = [
@@ -9,32 +10,32 @@ const TopSlider = () => {
             image: "/images/main_page/top_slider/factories.jpg",
             title: "کاربرد در کارخانه‌ها",
             description:
-                "واکی‌تاکی‌ها ابزاری ضروری برای ارتباط سریع و هماهنگی بین کارکنان در محیط‌های صنعتی هستند."
+                "واکی‌تاکی‌ها ابزاری ضروری برای ارتباط سریع و هماهنگی بین کارکنان در محیط‌های صنعتی هستند.",
         },
         {
             image: "/images/main_page/top_slider/fire.jpg",
             title: "کاربرد در عملیات آتش‌نشانی",
             description:
-                "برای برقراری ارتباط فوری و هماهنگی تیم‌ها در شرایط اضطراری و مقابله با آتش."
+                "برای برقراری ارتباط فوری و هماهنگی تیم‌ها در شرایط اضطراری و مقابله با آتش.",
         },
         {
             image: "/images/main_page/top_slider/mountain.jpg",
             title: "کاربرد در طبیعت‌گردی و ماجراجویی",
             description:
-                "جهت برقراری ارتباط در مناطق دورافتاده و حفظ ایمنی در هنگام کاوش در طبیعت."
+                "جهت برقراری ارتباط در مناطق دورافتاده و حفظ ایمنی در هنگام کاوش در طبیعت.",
         },
         {
             image: "/images/main_page/top_slider/police.jpg",
             title: "کاربرد در نیروهای نظامی و انتظامی",
             description:
-                "برای هماهنگی مأموریت‌ها و ارتباط امن در عملیات‌های حساس."
+                "برای هماهنگی مأموریت‌ها و ارتباط امن در عملیات‌های حساس.",
         },
         {
             image: "/images/main_page/top_slider/security.jpg",
             title: "کاربرد در نیروهای امنیتی",
             description:
-                "ایجاد ارتباط سریع و کارآمد برای تأمین امنیت در محیط‌های عمومی."
-        }
+                "ایجاد ارتباط سریع و کارآمد برای تأمین امنیت در محیط‌های عمومی.",
+        },
     ];
 
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -42,15 +43,14 @@ const TopSlider = () => {
         new Array(slides.length).fill(true)
     );
 
+    // Auto Slide
     useEffect(() => {
         const interval = setInterval(() => {
-            setCurrentIndex((prevIndex) =>
-                prevIndex === slides.length - 1 ? 0 : prevIndex + 1
-            );
+            handleNext();
         }, 5000);
 
         return () => clearInterval(interval);
-    }, [slides.length]);
+    }, [currentIndex]);
 
     const handleImageLoad = (index: number) => {
         setLoadingStates((prevStates) => {
@@ -58,6 +58,18 @@ const TopSlider = () => {
             newStates[index] = false;
             return newStates;
         });
+    };
+
+    const handleNext = () => {
+        setCurrentIndex((prevIndex) =>
+            prevIndex === slides.length - 1 ? 0 : prevIndex + 1
+        );
+    };
+
+    const handlePrev = () => {
+        setCurrentIndex((prevIndex) =>
+            prevIndex === 0 ? slides.length - 1 : prevIndex - 1
+        );
     };
 
     return (
@@ -104,6 +116,8 @@ const TopSlider = () => {
                     </div>
                 </div>
             ))}
+
+            {/* Dot Navigation */}
             <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 transform space-x-2">
                 {slides.map((_, index) => (
                     <button
@@ -117,6 +131,23 @@ const TopSlider = () => {
                     />
                 ))}
             </div>
+
+            {/* Prev / Next Buttons */}
+            <button
+                onClick={handlePrev}
+                className="absolute left-4 lg:top-1/2 top-[85%] z-10 -translate-y-1/2 transform bg-black/50 p-3 rounded-full text-white hover:bg-black/70 transition"
+                aria-label="Previous slide"
+            >
+                <AiFillCaretLeft className="w-7 h-7" />
+            </button>
+
+            <button
+                onClick={handleNext}
+                className="absolute right-4 lg:top-1/2 top-[85%] z-10 -translate-y-1/2 transform bg-black/50 p-3 rounded-full text-white hover:bg-black/70 transition"
+                aria-label="Next slide"
+            >
+                <AiFillCaretRight className="w-7 h-7" />
+            </button>
         </div>
     );
 };

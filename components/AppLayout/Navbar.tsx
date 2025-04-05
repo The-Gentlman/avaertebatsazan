@@ -36,7 +36,7 @@ const NavModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
 
     if (!isOpen) return null;
     return (
-        <div className="block lg:hidden absolute top-0 w-screen z-50 h-screen">
+        <div className="block lg:hidden absolute top-0 w-screen z-[1000] h-screen">
             <div className="bg-white text-slate-600  w-full min-h-full h-auto p-3 flex flex-col justify-between">
                 <div className="relative ">
                     <div className="flex items-center justify-between pb-5">
@@ -139,10 +139,12 @@ const Navbar = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const openModal = () => {
         setIsModalOpen(true);
+        document.body.style.overflow = "hidden";
     };
 
     const closeModal = () => {
         setIsModalOpen(false);
+        document.body.style.overflow = "auto";
     };
     return (
         <nav className="fixed bg-gray-200/85 z-[1000] backdrop-blur-md drop-shadow-md">
