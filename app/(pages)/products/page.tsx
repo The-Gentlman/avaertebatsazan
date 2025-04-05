@@ -4,28 +4,64 @@ import Link from "next/link";
 import prisma from "@/lib/prisma";
 import { ProductType } from "@/types";
 import Paragraph from "antd/es/typography/Paragraph";
-
+import ProductToolbar from "@/components/products/ProductToolbar";
 
 interface ProductsPageProps {
-    searchParams: { category?: string };
+    searchParams: {
+        category?: string;
+        brand?: string;
+        sort?: string;
+        search?: string;
+    };
 }
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-    const category = searchParams.category;
-    let products: ProductType[];
+    const {
+        category,
+        brand,
+        sort = "id",
+        search,
+    } = searchParams;
+    let where: any = {};
 
     if (category) {
-        products = await prisma.product.findMany({
-            where: {
-                categoriesIds: {
-                    has: String(category),
-                },
-            },
-        });
-    } else {
-        products = await prisma.product.findMany();
+        where.categoriesIds = { has: category };
     }
+    if (brand) {
+        where.brand = brand;
+    }
+    if (search) {
+        where.OR = [
+            { name: { contains: search, mode: "insensitive" } },
+            { title: { contains: search, mode: "insensitive" } },
+            { type: { has: search } },
+        ];
+    }
+    const products = await prisma.product.findMany({
+        where,
+        orderBy: {
+            [sort]: "asc",
+        },
+    });
+    const rawBrands = await prisma.product.findMany({
+        where: { brand: { not: null } },
+        select: { brand: true },
+        distinct: ["brand"],
+    });
+    const brands = rawBrands.map((b: any) => b.brand);
 
+    const categoryIdsRaw = await prisma.product.findMany({
+        select: { categoriesIds: true },
+    });
+
+    const categoryIds = [
+        ...new Set(categoryIdsRaw.flatMap((p: any) => p.categoriesIds.map((id: string) => Number(id))))
+    ];
+
+    const categoriesData = await prisma.category.findMany({
+        where: { id: { in: categoryIds } },
+        select: { id: true, nameFa: true },
+    });
 
     if (!products || products.length === 0) {
         return (
@@ -37,43 +73,63 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         );
     }
     return (
-        <section className="w-full min-h-screen flex justify-center items-center pt-24 pb-5">
-            <div className="w-[85%] px-6 py-8 bg-gray-50 shadow-lg rounded-lg">
-                <div className="text-gray-800 mb-2 !text-3xl font-bold text-center pb-14">
+        <section className="w-full min-h-screen flex justify-center px-4 pt-24 pb-8">
+            <div className="w-full max-w-7xl px-6 py-10 bg-gray-100 shadow-xl rounded-xl">
+                {/* Title */}
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-8">
                     محصولات
+                </h1>
+
+                {/* Toolbar */}
+                <div className="w-full md:w-3/4 mx-auto bg-gray-50 p-4 mb-8 rounded-lg shadow-md">
+                    <ProductToolbar brands={brands} categories={categoriesData} />
                 </div>
-                <Row gutter={[20, 20]} justify="center">
-                    {products.map((product) => (
+
+                {/* Products Grid */}
+                <Row gutter={[16, 16]} justify="center">
+                    {products.map((product: ProductType) => (
                         <Col key={product.id} xs={24} sm={12} md={8} lg={6}>
                             <Link href={`/products/${product.id}`} className="block">
                                 <Card
-                                    className="h-[380px] w-[290px] flex flex-col justify-between rounded-lg shadow-md hover:shadow-2xl transition-shadow duration-300"
+                                    className="h-[450px] w-full max-w-[300px] mx-auto flex flex-col justify-between rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100"
                                     hoverable
                                     cover={
-                                        <div className="h-[220px] w-full flex items-center justify-center rounded-t-lg overflow-hidden">
-                                            <div className="relative w-[200px] h-[200px] flex items-center justify-center mx-auto my-auto">
+                                        <div className="h-[220px] w-full flex items-center justify-centerrounded-t-lg overflow-hidden">
+                                            <div className="relative w-auto h-full">
                                                 <Image
-                                                    src={
-                                                        product.images[0]
-                                                            ? `${product.images[0]}`
-                                                            : "/images/NotFound.jpg"
-                                                    }
+                                                    src={product.images[0] || "/images/NotFound.jpg"}
                                                     alt={product.name || "Default Product"}
                                                     layout="fill"
                                                     objectFit="contain"
-                                                    className="justify-center mx-auto my-auto"
+                                                    style={{ objectFit: "contain" }}
+                                                    className="transition-transform duration-300 hover:scale-105"
                                                 />
                                             </div>
                                         </div>
                                     }
                                 >
-                                    <div className="px-4 text-center">
-                                        <h1 className="text-lg font-semibold text-gray-800 mb-2">
+                                    <div className="px-4 py-5 text-center">
+                                        <h2 className="text-lg font-semibold text-gray-800 mb-2 line-clamp-1">
                                             {product.name}
-                                        </h1>
-                                        <Paragraph type="secondary" ellipsis={{ rows: 2 }} className="text-sm text-gray-600">
-                                            {product.description}
+                                        </h2>
+                                        <Paragraph
+                                            type="secondary"
+                                            ellipsis={{ rows: 2 }}
+                                            className="text-sm text-gray-600"
+                                        >
+                                            {product.title}
                                         </Paragraph>
+                                        <div className="p-1 bg-blue-50 rounded-lg text-center my-6">
+                                            {product.isAvailable ? (
+                                                <>
+                                                    <span className="block text-green-600 font-bold mb-1">موجود</span>
+                                                    {/* <span className="text-2xl font-bold text-gray-800">{product.price} تومان</span> */}
+                                                </>
+                                            ) : (
+                                                <span className="text-xl font-bold text-red-600">ناموجود</span>
+                                            )}
+                                        </div>
+                                        <span className="font-samim text-gray-600 hover:text-blue-400 hover:scale-110 transition-all duration-300 mb-1 ">اطلاعات بیشتر</span>
                                     </div>
                                 </Card>
                             </Link>
@@ -83,4 +139,4 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </div>
         </section>
     );
-};
+}

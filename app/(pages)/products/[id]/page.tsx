@@ -126,10 +126,10 @@ export default async function ProductPage({ params }: ProductProps) {
                                 </div>
 
                                 <div className="p-4 bg-blue-50 rounded-lg text-center my-6">
-                                    {product.quantity ? (
+                                    {product.isAvailable ? (
                                         <>
                                             <span className="block text-green-600 font-bold mb-1">موجود</span>
-                                            <span className="text-2xl font-bold text-gray-800">{product.price} تومان</span>
+                                            {/* <span className="text-2xl font-bold text-gray-800">{product.price} تومان</span> */}
                                         </>
                                     ) : (
                                         <span className="text-xl font-bold text-red-600">ناموجود</span>
