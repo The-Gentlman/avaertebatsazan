@@ -1,19 +1,16 @@
 #!/bin/bash
-if [ -f ../.env ]; then  
-    export $(grep -E "^DB"  ../.env | xargs)  
-    export $(grep -E "^NEXT_PUBLIC_DOMAIN"  ../.env | xargs)  
-fi
 
-DB_USER=postgres
-DB_NAME=$DB_NAME
-DB_PASS=$DB_PASS
-DB_ADDR=$NEXT_PUBLIC_DOMAIN
-DB_PORT=$DB_PORT
+DB_USER=mforoozani
+DB_NAME=avadb
+DB_PASS=123123
+DB_ADDR=localhost
+DB_PORT=5432
+BACKUP_DIR=public
+BACKUP_FILE=backup_$(date +%Y%m%d_%H%M%S).sql
+# Set the password environment variable
+export PGPASSWORD="$DB_PASS"
 
-echo $DB_USER
-echo $DB_NAME
-echo $DB_PASS
-echo $DB_ADDR
-echo $DB_PORT
+echo "Backing up database..."
+pg_dump -U "$DB_USER" -h "$DB_ADDR" -p "$DB_PORT" -Fc "$DB_NAME" > "$BACKUP_DIR/$BACKUP_FILE"
 
-pg_dump -U $DB_USER -h $DB_ADDR -p $DB_PORT -F c -b -v -f full_backup.dump $DB_NAME
+echo "Backup completed: $BACKUP_FILE"

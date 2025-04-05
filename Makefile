@@ -9,4 +9,14 @@ dev/backup:
 	@bash scripts/db_backup.sh
 
 dev/restore:
-	@bash scripts/db_restore.sh
+	docker exec -i avadb psql -U postgres -c "DROP DATABASE IF EXISTS myappdb;"
+	docker exec -i avadb psql -U postgres -c "CREATE DATABASE myappdb;"
+
+	cat backup.sql | docker exec -i avadb pg_restore -U postgres -d myappdb --no-owner --no-privileges
+
+# @bash scripts/db_restore.sh
+
+dev/loaddata:
+	docker exec -it ava-website npx prisma db seed
+
+

@@ -24,10 +24,12 @@ async function importProducts() {
         for (const file of files) {
             await prisma.file.create({
                 data: {
-                    name: file.fields.name,
-                    filePath: file.fields.file,
-                    description: file.fields.description,
-                    image: file.fields.image
+                    name: file.name,
+                    description: file.description,
+                    filePath: file.filePath,
+                    image: file.image,
+                    createdAt: file.createdAt,
+                    is_active: file.isActive
                 }
             });
         }

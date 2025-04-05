@@ -26,24 +26,19 @@ async function importProducts() {
         for (const product of products) {
             await prisma.product.create({
                 data: {
-                    name: product.fields.name,
-                    title: product.fields.title,
-                    description: product.fields.description,
-                    images: product.fields.image,
-                    type: product.fields.type,
-                    brand: product.fields.brand || null,
-                    quantity: product.fields.quantity || 0,
-                    price: 0,
-                    isActive:
-                        product.fields.isActive !== undefined
-                            ? product.fields.isActive
-                            : true,
-                    isAvailable:
-                        product.fields.isAvailable !== undefined
-                            ? product.fields.isAvailable
-                            : true,
-                    data: product.fields.data || null,
-                    details: product.fields.details || null
+                    name: product.name,
+                    title: product.title,
+                    description: product.description,
+                    type: product.type,
+                    brand: product.brand,
+                    quantity: product.quantity,
+                    price: product.price,
+                    images: product.images,
+                    isActive: true,
+                    isAvailable: true,
+                    data: product.data,
+                    details: product.details,
+                    categoriesIds: product.categoriesIds
                 }
             });
         }

@@ -28,7 +28,9 @@ async function importPosts() {
                 data: {
                     title: post.title,
                     content: post.content,
-                    categoryId: post.category
+                    published: post.published,
+                    categoryId: post.category,
+                    createdAt: post.createdAt
                 }
             });
         }
