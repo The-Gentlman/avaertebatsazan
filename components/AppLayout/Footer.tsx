@@ -78,6 +78,7 @@ const Footer: React.FC = () => {
             <Row
                 gutter={[32, 32]}
                 justify="space-between"
+                className=" px-24"
                 style={{ marginTop: "40px" }}
             >
                 <Col xs={24} md={8}>
@@ -92,12 +93,12 @@ const Footer: React.FC = () => {
                     >
                         شبکه های اجتماعی
                     </Title>
-                    <Space size="large">
+                    <Space size="large" className="px-6">
                         <a
                             href={contactInfo.instagram}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-pink-600 transition duration-200 m-2"
+                            className="text-white hover:text-pink-600 transition duration-200 m-2 text-2xl"
                             aria-label="Instagram"
                         >
                             <FaInstagram />
@@ -106,7 +107,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.whatsapp}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-green-500 transition duration-200 m-2"
+                            className="text-white hover:text-green-500 transition duration-200 m-2 text-2xl"
                             aria-label="WhatsApp"
                         >
                             <FaWhatsapp />
@@ -115,7 +116,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.googleMaps}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-red-500 transition duration-200 m-2"
+                            className="text-white hover:text-red-500 transition duration-200 m-2 text-2xl"
                             aria-label="Google Maps"
                         >
                             <FaMapMarkerAlt />
@@ -124,7 +125,7 @@ const Footer: React.FC = () => {
                             href={contactInfo.telegram}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-blue-400 transition duration-200 m-2"
+                            className="text-white hover:text-blue-400 transition duration-200 m-2 text-2xl"
                             aria-label="telegram Maps"
                         >
                             <FaTelegram />
@@ -151,7 +152,7 @@ const Footer: React.FC = () => {
                                     alt={license.alt}
                                     width={500}
                                     height={500}
-                                    className="h-20 w-auto rounded-full"
+                                    className="h-20 w-auto rounded-md"
                                 />
                             </Col>
                         ))}

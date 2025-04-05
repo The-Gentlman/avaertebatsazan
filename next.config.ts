@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
     eslint: {
         ignoreDuringBuilds: true
     },
+    devIndicators: {
+        appIsrStatus: false
+    },
     typescript: {
         ignoreBuildErrors: true
     },

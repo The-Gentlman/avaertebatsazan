@@ -122,7 +122,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                                         <div className="p-1 bg-blue-50 rounded-lg text-center my-6">
                                             {product.isAvailable ? (
                                                 <>
-                                                    <span className="block text-green-600 font-bold mb-1">موجود</span>
+                                                    <span className="block text-green-600 font-bold mb-1 font-samim">موجود</span>
                                                     {/* <span className="text-2xl font-bold text-gray-800">{product.price} تومان</span> */}
                                                 </>
                                             ) : (

@@ -29,7 +29,7 @@ export default async function ArticlesPage() {
     }
 
     return (
-        <section className="bg-gray-50 min-h-screen pt-10">
+        <section className="bg-gray-50/25 min-h-screen pt-10">
             <div className="max-w-3xl mx-auto px-4 py-16">
                 {/* Page Header */}
                 <div className="mb-12 text-center">
