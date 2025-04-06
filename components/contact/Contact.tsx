@@ -8,6 +8,7 @@ import {
     FaPhoneAlt,
     FaMapMarkerAlt
 } from "react-icons/fa";
+import { PageHeaders } from "../ui/Headers";
 
 const ContactComponent = () => {
     const [loading, setLoading] = useState(true);
@@ -18,9 +19,7 @@ const ContactComponent = () => {
     return (
         <section className="pt-32 px-4 sm:px-6 lg:px-8 rtl">
             <div className="max-w-7xl mx-auto ">
-                <h2 className="text-4xl font-extrabold text-black text-center mb-8">
-                    تماس با ما
-                </h2>
+                <PageHeaders title="تماس با ما" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Contact Info */}
                     <div className="p-6 bg-gray-50 rounded-2xl shadow-xl flex flex-col justify-between">

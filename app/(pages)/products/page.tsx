@@ -5,6 +5,7 @@ import prisma from "@/lib/prisma";
 import { ProductType } from "@/types";
 import Paragraph from "antd/es/typography/Paragraph";
 import ProductToolbar from "@/components/products/ProductToolbar";
+import { PageHeaders } from "@/components/ui/Headers";
 
 interface ProductsPageProps {
     searchParams: {
@@ -76,10 +77,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <section className="w-full min-h-screen flex justify-center px-4 pt-24 pb-8">
             <div className="w-full max-w-7xl px-6 py-10 bg-gray-100 shadow-xl rounded-xl">
                 {/* Title */}
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-8">
-                    محصولات
-                </h1>
-
+                <PageHeaders title="محصولات" />
                 {/* Toolbar */}
                 <div className="w-full md:w-3/4 mx-auto bg-gray-50 p-4 mb-8 rounded-lg shadow-md">
                     <ProductToolbar brands={brands} categories={categoriesData} />

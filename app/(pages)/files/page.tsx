@@ -8,6 +8,7 @@ import {
 import Image from "next/image";
 import { FilesType } from "@/types";
 import prisma from "@/lib/prisma";
+import { PageHeaders } from "@/components/ui/Headers";
 
 export default async function FilesDownload() {
     const downloads: FilesType[] = await prisma.file.findMany({});
@@ -27,6 +28,8 @@ export default async function FilesDownload() {
 
     return (
         <div className="relative w-full min-h-screen bg-white pt-[8%] mt-[2rem]">
+            <PageHeaders title="فایل ها" />
+
             <div className="max-w-7xl mx-auto px-4 py-8">
                 <Row gutter={[16, 16]}>
                     {downloads.map((file) => (

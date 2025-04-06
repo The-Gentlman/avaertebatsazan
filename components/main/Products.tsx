@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ProductType } from "@/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PageHeaders } from "../ui/Headers";
 
 const { Paragraph, Title } = Typography;
 
@@ -85,11 +86,8 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
     return (
         <section className="w-full py-16 bg-gradient-to-b from-gray-50/50 to-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <Title level={2} className="text-gray-800 mb-2 !text-3xl font-bold">
-                        محصولات ویژه
-                    </Title>
-                    <div className="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <div className="text-center mb-2">
+                    <PageHeaders title="محصولات ویژه" />
                     <p className="text-gray-500 max-w-2xl mx-auto">
                         مجموعه ای از بهترین محصولات ما با کیفیت بالا و قیمت مناسب
                     </p>
@@ -203,7 +201,7 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
                         onClick={nextSlide}
                     />
 
-                    <div className="flex justify-center mt-8">
+                    <div className="flex justify-center mt-1">
                         <Button
                             type="default"
                             shape="round"
@@ -216,7 +214,7 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ products }) => {
                     </div>
                 </div>
 
-                <div className="flex justify-center mt-8">
+                <div className="flex justify-center mt-4">
                     <Button type="primary" size="large" className="px-8" onClick={handleClick} loading={loading}>
                         مشاهده همه محصولات
                     </Button>

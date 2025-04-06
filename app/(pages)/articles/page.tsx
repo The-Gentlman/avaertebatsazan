@@ -5,6 +5,7 @@ import { PostType } from "@/types";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { faIR } from "date-fns/locale";
+import { PageHeaders } from "@/components/ui/Headers";
 
 export default async function ArticlesPage() {
     const articles: PostType[] = await prisma.post.findMany({
@@ -32,10 +33,7 @@ export default async function ArticlesPage() {
         <section className="bg-gray-50/25 min-h-screen pt-10">
             <div className="max-w-3xl mx-auto px-4 py-16">
                 {/* Page Header */}
-                <div className="mb-12 text-center">
-                    <h1 className="text-3xl font-bold text-gray-800">مقالات و آموزش‌ها</h1>
-                    <div className="w-16 h-1 bg-blue-600 mx-auto mt-2"></div>
-                </div>
+                <PageHeaders title="مقالات و آموزش‌ها" />
 
                 {/* Articles List */}
                 <div className="space-y-6">

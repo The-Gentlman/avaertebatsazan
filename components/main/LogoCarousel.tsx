@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { Spin } from "antd";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { PageHeaders } from "../ui/Headers";
 
 const CompanyLogoData: Array<{ src: string; alt: string }> = [
     { src: "/images/clients_logo/bank.png", alt: "bank pasargar" },
@@ -54,12 +55,8 @@ const LogoCarousel = () => {
     }, [duplicatedData]);
 
     return (
-        <section className="relative w-full overflow-hidden bg-white py-12">
-            <div className="text-center pb-14 text-gray-800">
-                <h1 className="font-weight-[600] font-bold text-3xl">
-                    مشتریان ما
-                </h1>
-            </div>
+        <section className="relative w-full overflow-hidden bg-white my-20">
+            <PageHeaders title="مشتریان ما" />
             <Spin spinning={loading}>
                 <div className="absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none" />
                 <div className="absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none" />

@@ -66,7 +66,7 @@ const NavbarData = {
             ]
         },
         {
-            parent: "بلاگ",
+            parent: "وبلاگ",
             children: [
                 {
                     name: "مقالات",

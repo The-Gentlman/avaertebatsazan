@@ -52,7 +52,7 @@ const ContactButton = () => {
         instagram: "https://www.instagram.com/avaertebatsazan?igsh=cXRzcGw2ZDJ6NzZr",
         whatsapp: "https://wa.me/09216557616",
         location: {
-            address: "تهران، خیابان ولیعصر",
+            address: "تهران – میدان فاطمی – خیابان فلسطین شمالی –  پلاک ۴۷۵ – واحد ۵۰",
             mapUrl: "https://www.google.com/maps/place/AVA+Ertebar+Sazan/@35.7278215,51.3828225,13z/data=!4m6!3m5!1s0x3f8e0115fe4964e3:0xdb33d28a3a0f8480!8m2!3d35.71361!4d51.4046434!16s%2Fg%2F11by_qglqd?entry=ttu"
         }
     };
@@ -96,13 +96,6 @@ const ContactButton = () => {
             label: `ارتباط با ما`,
             children: (
                 <div className="space-y-2 py-4">
-                    <ContactItem
-                        icon={<FaTelegram size={20} className="text-blue-500" />}
-                        title="تلگرام"
-                        value={contactInfo.telegram}
-                        link={contactInfo.telegram}
-                        isExternal
-                    />
 
                     <ContactItem
                         icon={<FaPhone size={20} className="text-green-500" />}
@@ -132,7 +125,7 @@ const ContactButton = () => {
                             href={contactInfo.whatsapp}
                             icon={<FaWhatsapp size={16} />}
                             color="bg-green-500"
-                            hoverColor="bg-green-600"
+                            hoverColor="bg-green-200"
                             label="WhatsApp"
                         />
 
@@ -142,6 +135,13 @@ const ContactButton = () => {
                             color="bg-red-500"
                             hoverColor="bg-red-600"
                             label="Location"
+                        />
+                        <SocialButton
+                            href={contactInfo.telegram}
+                            icon={<FaTelegram size={16} />}
+                            color="bg-blue-500"
+                            hoverColor="bg-blue-600"
+                            label="Telegram"
                         />
                     </div>
                 </div>
