@@ -29,6 +29,27 @@ services:
     depends_on:
       - db
     command: sh -c "pnpm prisma migrate deploy && pnpm start"
-
+  nocodb:
+    container_name: ava-admin
+    image: nocodb/nocodb:0.202.8
+    ports:
+      - "8000:8080"
+    environment:
+      DATABASE_URL: "postgres://postgres:postgres@db:5432/myappdb"
+      DATABASE_META_URL: "postgres://postgres:postgres@db:5432/nocodb_meta"
+      NC_AUTH_JWT_SECRET: "supersecretkeyhere"
+      NC_DISABLE_PSQL_SSL: "true"
+      # Add these settings
+      NC_PUBLIC_URL: "http://localhost:8000"  
+      NC_ADMIN_EMAIL: "mforoozani80@gmail.com"   
+      NC_ADMIN_PASSWORD: "Mforoozani80@"  
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - nocodb_data:/usr/app/data
+    restart: unless-stopped
 volumes:
   pgdata:
+  nocodb_data:  # Define the named volume
+  
