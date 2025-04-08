@@ -1,55 +1,65 @@
 services:
   db:
-    container_name: avadb
-    image: postgres:15
+    container_name: ${DATABASE_CONTAINER_NAME:-database}
+    image: postgres:17-alpine
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: myappdb
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     healthcheck:
-        test: ["CMD-SHELL", "pg_isready -U postgres"]
+        test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
         interval: 10s
         timeout: 5s
         retries: 5
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432"
 
   app:
     build: .
-    container_name: ava-website
+    container_name: ${APPLICAION_CONTAINER_NAME:-application}
     restart: always
+    env_file:
+      - .env
     environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/myappdb
-      NODE_ENV: production
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@db:${DB_PORT}/${DB_NAME}
+      NODE_ENV: ${NODE_ENV:-production}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      NEXT_PUBLIC_LOGGING_ENABLED: ${NEXT_PUBLIC_LOGGING_ENABLED}
+      NEXT_PUBLIC_DEBUG: ${NEXT_PUBLIC_DEBUG}
+      NEXT_PUBLIC_ANALYTICS_ID: ${NEXT_PUBLIC_ANALYTICS_ID}
+      NEXT_PUBLIC_DOMAIN: ${NEXT_PUBLIC_DOMAIN}
+      NEXT_PUBLIC_URL: ${NEXT_PUBLIC_URL}
     ports:
       - "3000:3000"
     depends_on:
       - db
     command: sh -c "pnpm prisma migrate deploy && pnpm start"
+      
   nocodb:
-    container_name: ava-admin
+    container_name: ${ADMIN_CONTAINER_NAME:-admin-panel}
     image: nocodb/nocodb:0.202.8
     ports:
       - "8000:8080"
     environment:
-      DATABASE_URL: "postgres://postgres:postgres@db:5432/myappdb"
-      DATABASE_META_URL: "postgres://postgres:postgres@db:5432/nocodb_meta"
-      NC_AUTH_JWT_SECRET: "supersecretkeyhere"
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@db:${DB_PORT}/${DB_NAME}
+      DATABASE_META_URL: "sqlite:///usr/app/data/nocodb_meta.db"
+      NC_AUTH_JWT_SECRET: ${NEXTAUTH_SECRET}
       NC_DISABLE_PSQL_SSL: "true"
-      # Add these settings
       NC_PUBLIC_URL: "http://localhost:8000"  
-      NC_ADMIN_EMAIL: "mforoozani80@gmail.com"   
-      NC_ADMIN_PASSWORD: "Mforoozani80@"  
+      NC_ADMIN_EMAIL: ${NOCODB_ADMIN_EMAIL}   
+      NC_ADMIN_PASSWORD: ${NOCODB_ADMIN_PASSWORD}
+      NODE_ENV: ${NODE_ENV:-production}
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - nocodb_data:/usr/app/data
     restart: unless-stopped
+
 volumes:
   pgdata:
-  nocodb_data:  # Define the named volume
-  
+  nocodb_data:

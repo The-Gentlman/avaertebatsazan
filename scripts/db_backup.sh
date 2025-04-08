@@ -1,16 +1,25 @@
 #!/bin/bash
 
-DB_USER=mforoozani
-DB_NAME=avadb
-DB_PASS=123123
-DB_ADDR=localhost
-DB_PORT=5432
-BACKUP_DIR=public
-BACKUP_FILE=backup_$(date +%Y%m%d_%H%M%S).sql
-# Set the password environment variable
-export PGPASSWORD="$DB_PASS"
+if [ -f .env ]; then
+    export $(grep -v '^#' .env | xargs)
+fi
 
-echo "Backing up database..."
-pg_dump -U "$DB_USER" -h "$DB_ADDR" -p "$DB_PORT" -Fc "$DB_NAME" > "$BACKUP_DIR/$BACKUP_FILE"
+DB_USER=${DB_USER:-postgres}
+DB_NAME=${DB_NAME:-myappdb}
+DB_PASSWORD=${DB_PASSWORD:-postgres}
+CONTAINER_NAME=${CONTAINER_NAME:-avadb}
+BACKUP_DIR=${BACKUP_DIR:-/}
+BACKUP_FILE=${BACKUP_FILE:-backup.sql}
 
-echo "Backup completed: $BACKUP_FILE"
+# Create backup directory if it doesn't exist
+mkdir -p $BACKUP_DIR
+
+echo "Backing up database $DB_NAME from Docker container $CONTAINER_NAME..."
+
+# Run pg_dump inside the container and output to host
+docker exec -i $CONTAINER_NAME pg_dump -U "$DB_USER" -Fc "$DB_NAME" > /$BACKUP_FILE"
+
+# Set appropriate permissions
+chmod 644 "/$BACKUP_FILE"
+
+echo "Backup completed: root/$BACKUP_FILE"
