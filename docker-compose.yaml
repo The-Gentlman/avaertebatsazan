@@ -1,7 +1,7 @@
 services:
   db:
     container_name: ${DATABASE_CONTAINER_NAME:-database}
-    image: postgres:17-alpine
+    image: postgres:15
     restart: always
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -41,7 +41,7 @@ services:
       
   nocodb:
     container_name: ${ADMIN_CONTAINER_NAME:-admin-panel}
-    image: nocodb/nocodb:latest
+    image: nocodb/nocodb:0.262.0
     ports:
       - "8000:8080"
     environment:

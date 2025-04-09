@@ -1,23 +1,21 @@
-# Use official Node.js image
+# Base image with pnpm
 FROM node:18-alpine AS base
 WORKDIR /app
-
-# Install pnpm
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
-# Copy and install deps
+# Install dependencies
 FROM base AS deps
 COPY pnpm-lock.yaml package.json ./
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile
 
-# Build the app
+# Build the application
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 COPY prisma ./prisma
 RUN pnpm build
 
-# Run the app
+# Final minimal production image
 FROM base AS runner
 ENV NODE_ENV=production
 WORKDIR /app
@@ -30,3 +28,4 @@ COPY --from=builder /app/package.json ./package.json
 
 EXPOSE 3000
 CMD ["pnpm", "start"]
+
