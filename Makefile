@@ -30,3 +30,15 @@ restore:
 	@cat backup.sql | docker exec -i $(DATABASE_CONTAINER_NAME) pg_restore -U $(DB_USER) -d $(DB_NAME) --no-owner --no-privileges
 	@docker exec -it $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -c "DROP DATABASE IF EXISTS nocodb_meta;"
 	@docker exec -it $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -c "CREATE DATABASE nocodb_meta;"
+
+docker/clean:
+	@docker system prune -af --volumes
+
+shell/app:
+	@docker exec -it $(APPLICAION_CONTAINER_NAME) sh
+
+shell/db:
+	@docker exec -it $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) $(DB_NAME)
+
+db/reset:
+	@docker exec -it $(APPLICAION_CONTAINER_NAME) npx prisma migrate reset

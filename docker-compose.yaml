@@ -41,7 +41,7 @@ services:
       
   nocodb:
     container_name: ${ADMIN_CONTAINER_NAME:-admin-panel}
-    image: nocodb/nocodb:0.202.8
+    image: nocodb/nocodb:latest
     ports:
       - "8000:8080"
     environment:
@@ -56,6 +56,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 512M
     volumes:
       - nocodb_data:/usr/app/data
     restart: unless-stopped
