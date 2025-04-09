@@ -20,6 +20,9 @@ migrate:
 
 dev/backup:
 	@bash scripts/db_backup.sh
+	
+dev/backup_locally:
+	@bash scripts/db_backup_local.sh
 
 restore:
 	@docker exec -i $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -c "DROP DATABASE IF EXISTS $(DB_NAME);"
