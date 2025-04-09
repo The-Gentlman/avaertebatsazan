@@ -6,6 +6,7 @@ import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { faIR } from "date-fns/locale";
 import { PageHeaders } from "@/components/ui/Headers";
+import parse from "html-react-parser";
 
 export default async function ArticlesPage() {
     const articles: PostType[] = await prisma.post.findMany({
@@ -22,8 +23,12 @@ export default async function ArticlesPage() {
             <div className="w-full min-h-screen flex justify-center items-center bg-gray-50">
                 <div className="text-center p-8 max-w-md">
                     <div className="text-6xl mb-4">📝</div>
-                    <h2 className="text-2xl font-bold text-gray-800 mb-2">هیچ مقاله‌ای یافت نشد</h2>
-                    <p className="text-gray-600">در حال حاضر مقاله‌ای برای نمایش وجود ندارد.</p>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-2">
+                        هیچ مقاله‌ای یافت نشد
+                    </h2>
+                    <p className="text-gray-600">
+                        در حال حاضر مقاله‌ای برای نمایش وجود ندارد.
+                    </p>
                 </div>
             </div>
         );
@@ -38,15 +43,21 @@ export default async function ArticlesPage() {
                 {/* Articles List */}
                 <div className="space-y-6">
                     {articles.map((article) => {
-                        const formattedDate = formatDistanceToNow(new Date(article.createdAt), {
-                            addSuffix: true,
-                            locale: faIR,
-                        });
-
-                        // Get a preview of the content (first 120 characters)
-                        const contentPreview = article.content
-                            ? article.content.substring(0, 150) + (article.content.length > 150 ? "..." : "")
-                            : "";
+                        const formattedDate = formatDistanceToNow(
+                            new Date(article.createdAt),
+                            {
+                                addSuffix: true,
+                                locale: faIR,
+                            }
+                        );
+                        const strippedText = (article.content || "").replace(
+                            /<[^>]+>/g,
+                            ""
+                        );
+                        const previewText =
+                            strippedText.substring(0, 150) +
+                            (strippedText.length > 150 ? "..." : "");
+                        const contentPreview = parse(previewText);
 
                         return (
                             <div
@@ -56,7 +67,8 @@ export default async function ArticlesPage() {
                                 {/* Category */}
                                 {article.category && (
                                     <span className="text-sm text-blue-600 font-medium">
-                                        {article.category.nameFa} / {article.category.name}
+                                        {article.category.nameFa} /{" "}
+                                        {article.category.name}
                                     </span>
                                 )}
 
@@ -71,7 +83,9 @@ export default async function ArticlesPage() {
                                 </h2>
 
                                 {/* Content Preview */}
-                                <p className="text-gray-600 text-sm mt-1">{contentPreview}</p>
+                                <p className="text-gray-600 text-sm mt-1">
+                                    {contentPreview}
+                                </p>
 
                                 {/* Metadata */}
                                 <div className="text-xs text-gray-500 mt-2">
