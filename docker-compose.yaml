@@ -1,8 +1,10 @@
 services:
   db:
     container_name: ${DATABASE_CONTAINER_NAME:-database}
-    image: postgres:15
+    image: postgres:latest
     restart: always
+    env_file:
+      - .env
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -65,6 +67,28 @@ services:
       - nocodb_data:/usr/app/data
     restart: unless-stopped
 
+  nginx:
+    container_name: nginx
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '81:81'
+    environment:
+      DB_POSTGRES_HOST: 'db'
+      DB_POSTGRES_PORT: '${DB_PORT}'
+      DB_POSTGRES_USER: '${DB_USER}'
+      DB_POSTGRES_PASSWORD: '${DB_PASSWORD}'
+      DB_POSTGRES_NAME: '${DB_NAME}'
+      DISABLE_IPV6: 'true'
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    depends_on:
+      - db
+
 volumes:
-  pgdata:
   nocodb_data:
+  pgdata:
+    external: true
