@@ -17,7 +17,7 @@ mkdir -p $BACKUP_DIR
 echo "Backing up database $DB_NAME from Docker container $CONTAINER_NAME..."
 
 # Run pg_dump inside the container and output to host
-docker exec -i $CONTAINER_NAME pg_dump -U "$DB_USER" -Fc "$DB_NAME" > /$BACKUP_FILE"
+docker exec -i $CONTAINER_NAME pg_dump -U "$DB_USER" -Fc "$DB_NAME" > "./$BACKUP_FILE"
 
 # Set appropriate permissions
 chmod 644 "/$BACKUP_FILE"

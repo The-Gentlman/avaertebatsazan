@@ -91,4 +91,7 @@ services:
 volumes:
   nocodb_data:
   pgdata:
-    external: true
+    name: pgdata
+    labels:
+      - owned_by=${CONTAINER_NAME:-avaertebat}
+      
