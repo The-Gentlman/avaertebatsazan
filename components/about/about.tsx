@@ -7,9 +7,9 @@ const { Title, Paragraph } = Typography;
 
 const AboutLanding = () => {
     return (
-        <section className="py-12 flex justify-center border-none shadow-none">
-            <div className="max-w-7xl w-fulls sm:px-6 lg:px-8 rounded-2xl shadow-lg mt-24 bg-white">
-                <Card className="p-8 border-0">
+        <section className="py-12 flex justify-center border-none shadow-none mb-24">
+            <div className="max-w-7xl w-fulls sm:px-6 lg:px-8 rounded-2xl shadow-lg mt-24 bg-gradient-to-b from-blue-50 to-gray-100">
+                <Card className="p-8 border-0 bg-transparent">
                     <Row gutter={[16, 16]} justify="center" align="middle">
                         {/* Text Section */}
                         <Col xs={24} sm={24} md={12} lg={12} xl={12}>
@@ -18,8 +18,8 @@ const AboutLanding = () => {
                                     level={3}
                                     className="text-gray-800 mb-6 text-justify"
                                 >
-                                    شرکت آوا ارتباط سازان منطقه آزاد انزلی
-                                    (ارتباط سازان فرزانه سابق)
+                                    شرکت آوا ارتباط سازان (آوا ارتباط سازان
+                                    منطقه آزاد انزلی)
                                 </Title>
                                 <Paragraph className="text-lg text-gray-700 mb-6 text-justify">
                                     شرکت آوا ارتباط سازان با بهره گیری از
@@ -89,7 +89,7 @@ const AboutLanding = () => {
                                 style={{
                                     height: 0,
                                     paddingBottom: "100%",
-                                    backgroundColor: "#fff"
+                                    backgroundColor: "#fff",
                                 }}
                             >
                                 <Image
