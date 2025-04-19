@@ -22,6 +22,10 @@ const BlogList = () => {
     return (
         <div className="space-y-8 my-10">
             <PageHeaders title="وبلاگ" />
+            <h2 className="text-lg font-bold text-center text-gray-800 my-5">
+                برای اطلاعات بیشتر از زمینه تجهیزات بیسیم های آنالوگ و DMR حتما
+                از وبلاگهای زیر بازید فرمائید
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mx-4">
                 {blogs.map((blog, idx) => (
                     <Card
