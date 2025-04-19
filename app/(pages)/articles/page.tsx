@@ -7,6 +7,7 @@ import { formatDistanceToNow } from "date-fns";
 import { faIR } from "date-fns/locale";
 import { PageHeaders } from "@/components/ui/Headers";
 import parse from "html-react-parser";
+import BlogList from "@/components/Blogs/BlogComt";
 
 export default async function ArticlesPage() {
     const articles: PostType[] = await prisma.post.findMany({
@@ -106,6 +107,7 @@ export default async function ArticlesPage() {
                     })}
                 </div>
             </div>
+            <BlogList />
         </section>
     );
 }

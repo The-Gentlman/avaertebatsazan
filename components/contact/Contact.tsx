@@ -6,9 +6,10 @@ import {
     FaTelegramPlane,
     FaInstagram,
     FaPhoneAlt,
-    FaMapMarkerAlt
+    FaMapMarkerAlt,
 } from "react-icons/fa";
 import { PageHeaders } from "../ui/Headers";
+import INFO from "@/models/Information";
 
 const ContactComponent = () => {
     const [loading, setLoading] = useState(true);
@@ -59,10 +60,10 @@ const ContactComponent = () => {
                                     تلگرام:
                                 </span>
                                 <a
-                                    href="https://t.me/ertebatsazan1"
+                                    href={INFO.telegram}
                                     className="text-black ltr hover:text-blue-400"
                                 >
-                                    @ErtebatSazan
+                                    @ertebatsazan1
                                 </a>
                             </li>
                             <li className="flex items-center text-lg hover:scale-105 transition-transform duration-300">
@@ -83,7 +84,7 @@ const ContactComponent = () => {
                                     اینستاگرام:
                                 </span>
                                 <a
-                                    href="https://www.instagram.com/avaertebatsazan?igsh=cXRzcGw2ZDJ6NzZr"
+                                    href={INFO.instagram}
                                     className="text-black ltr hover:text-blue-400"
                                 >
                                     AvaErtebatSazan
@@ -95,8 +96,7 @@ const ContactComponent = () => {
                                     ادرس:
                                 </span>
                                 <span className="text-sm text-black">
-                                    تهران – میدان فاطمی – خیابان فلسطین شمالی –
-                                    پلاک ۴۷۵ – واحد ۵۰
+                                    {INFO.address}
                                 </span>
                             </li>
                             <li className="flex items-center text-lg hover:scale-105 transition-transform duration-300">
@@ -105,10 +105,10 @@ const ContactComponent = () => {
                                     فاکس:
                                 </span>
                                 <a
-                                    href="tel:+989123456789"
+                                    href={`tel:${INFO.fax}`}
                                     className="text-black ltr hover:text-blue-400"
                                 >
-                                    ۹۸۲۱-۸۸۹۱۷۹۸۴
+                                    {INFO.fax}
                                 </a>
                             </li>
                         </ul>

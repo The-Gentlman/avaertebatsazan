@@ -11,8 +11,9 @@ import {
     FaTimes,
     FaComments,
     FaExternalLinkAlt,
-    FaEnvelope
+    FaEnvelope,
 } from "react-icons/fa";
+import INFO from "@/models/Information";
 
 const ContactButton = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,23 +48,29 @@ const ContactButton = () => {
     const handleTabChange = (key: any) => setActiveTab(key);
 
     const contactInfo = {
-        telegram: "https://t.me/ertebatsazan1",
-        phone: "02188854402",
-        instagram: "https://www.instagram.com/avaertebatsazan?igsh=cXRzcGw2ZDJ6NzZr",
-        whatsapp: "https://wa.me/09216557616",
+        telegram: INFO.telegram,
+        phone: INFO.phone,
+        instagram: INFO.instagram,
+        whatsapp: INFO.whatsapp,
         location: {
-            address: "تهران – میدان فاطمی – خیابان فلسطین شمالی –  پلاک ۴۷۵ – واحد ۵۰",
-            mapUrl: "https://www.google.com/maps/place/AVA+Ertebar+Sazan/@35.7278215,51.3828225,13z/data=!4m6!3m5!1s0x3f8e0115fe4964e3:0xdb33d28a3a0f8480!8m2!3d35.71361!4d51.4046434!16s%2Fg%2F11by_qglqd?entry=ttu"
-        }
+            address: INFO.address,
+            mapUrl: "https://www.google.com/maps/place/AVA+Ertebar+Sazan/@35.7278215,51.3828225,13z/data=!4m6!3m5!1s0x3f8e0115fe4964e3:0xdb33d28a3a0f8480!8m2!3d35.71361!4d51.4046434!16s%2Fg%2F11by_qglqd?entry=ttu",
+        },
     };
 
-    const ContactItem = ({ icon, title = String, value = null, link = String, isExternal = false }) => (
+    const ContactItem = ({
+        icon,
+        title = String,
+        value = null,
+        link = String,
+        isExternal = false,
+    }) => (
         <div className="flex items-start py-3">
-            <div className="bg-blue-50 p-3 rounded-full">
-                {icon}
-            </div>
+            <div className="bg-blue-50 p-3 rounded-full">{icon}</div>
             <div className="ms-4 flex-1">
-                <h3 className="text-md font-medium text-gray-800  font-samim">{title}</h3>
+                <h3 className="text-md font-medium text-gray-800  font-samim">
+                    {title}
+                </h3>
                 <a
                     href={link}
                     target={isExternal ? "_blank" : undefined}
@@ -71,7 +78,9 @@ const ContactButton = () => {
                     className="text-blue-600 hover:text-blue-800 flex items-center transition font-samim"
                 >
                     {value}
-                    {isExternal && <FaExternalLinkAlt size={12} className="ms-2" />}
+                    {isExternal && (
+                        <FaExternalLinkAlt size={12} className="ms-2" />
+                    )}
                 </a>
             </div>
         </div>
@@ -96,7 +105,6 @@ const ContactButton = () => {
             label: `ارتباط با ما`,
             children: (
                 <div className="space-y-2 py-4">
-
                     <ContactItem
                         icon={<FaPhone size={20} className="text-green-500" />}
                         title="تلفن"
@@ -111,7 +119,9 @@ const ContactButton = () => {
                         link="mailto:info@avaertebatsazan.com"
                     />
 
-                    <Divider className="my-6 font-samim">شبکه‌های اجتماعی</Divider>
+                    <Divider className="my-6 font-samim">
+                        شبکه‌های اجتماعی
+                    </Divider>
 
                     <div className="flex justify-center">
                         <SocialButton
@@ -165,15 +175,21 @@ const ContactButton = () => {
                     </div>
 
                     <div className="text-center">
-                        <h3 className="font-bold text-lg text-gray-800 font-samim">آدرس ما</h3>
-                        <p className="text-gray-600 mt-2 font-samim">{contactInfo.location.address}</p>
+                        <h3 className="font-bold text-lg text-gray-800 font-samim">
+                            آدرس ما
+                        </h3>
+                        <p className="text-gray-600 mt-2 font-samim">
+                            {contactInfo.location.address}
+                        </p>
                         <a
                             href={contactInfo.location.mapUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center text-blue-600 hover:text-blue-800 mt-4 transition"
                         >
-                            <span className=" font-samim">نمایش در گوگل مپ</span>
+                            <span className=" font-samim">
+                                نمایش در گوگل مپ
+                            </span>
                             <FaExternalLinkAlt size={12} className="ms-2" />
                         </a>
                     </div>
@@ -202,19 +218,21 @@ const ContactButton = () => {
                 className="rtl-modal"
                 styles={{
                     header: {
-                        borderBottom: '1px solid #f0f0f0',
-                        padding: '16px 24px'
+                        borderBottom: "1px solid #f0f0f0",
+                        padding: "16px 24px",
                     },
                     body: {
-                        padding: '0'
+                        padding: "0",
                     },
                     mask: {
-                        backdropFilter: 'blur(4px)'
-                    }
+                        backdropFilter: "blur(4px)",
+                    },
                 }}
                 title={
                     <div className="flex items-center">
-                        <span className="text-xl font-bold font-samim">آوا ارتباط سازان</span>
+                        <span className="text-xl font-bold font-samim">
+                            آوا ارتباط سازان
+                        </span>
                     </div>
                 }
             >
@@ -228,27 +246,27 @@ const ContactButton = () => {
             </Modal>
 
             <style jsx global>{`
-        .rtl-modal .ant-modal-content {
-          direction: rtl;
-        }
-        
-        .contact-tabs .ant-tabs-nav::before {
-          border-bottom: none;
-        }
-        
-        .contact-tabs .ant-tabs-tab {
-          font-size: 16px;
-          padding: 12px 16px;
-        }
-        
-        .contact-tabs .ant-tabs-tab + .ant-tabs-tab {
-          margin: 0;
-        }
-        
-        .contact-tabs .ant-tabs-content-holder {
-          padding: 0 24px;
-        }
-      `}</style>
+                .rtl-modal .ant-modal-content {
+                    direction: rtl;
+                }
+
+                .contact-tabs .ant-tabs-nav::before {
+                    border-bottom: none;
+                }
+
+                .contact-tabs .ant-tabs-tab {
+                    font-size: 16px;
+                    padding: 12px 16px;
+                }
+
+                .contact-tabs .ant-tabs-tab + .ant-tabs-tab {
+                    margin: 0;
+                }
+
+                .contact-tabs .ant-tabs-content-holder {
+                    padding: 0 24px;
+                }
+            `}</style>
         </>
     );
 };

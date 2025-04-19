@@ -11,13 +11,19 @@ import { unstable_noStore as noStore } from "next/cache";
 import prisma from "@/lib/prisma";
 import { ProductType } from "@/types";
 import FinalCTA from "@/components/main/special";
+import BlogList from "@/components/Blogs/BlogComt";
+import SelectedProduct from "@/components/main/SelectedProduct";
 
 export default async function Home() {
     noStore();
     const products: ProductType[] = await prisma.product.findMany({
-        take: 12
+        take: 12,
     });
-
+    const DP4401EX = await prisma.product.findUnique({
+        where: {
+            id: 8,
+        },
+    });
     return (
         <section>
             <TopSlider />
@@ -26,6 +32,7 @@ export default async function Home() {
                 <Divider />
             </div>
             <FeaturesSection />
+            <SelectedProduct product={DP4401EX} />
             <Image
                 src="/images/main_page/seperator.jpg"
                 alt="Walkie Talkie"
@@ -41,8 +48,9 @@ export default async function Home() {
                 <Divider />
             </div>
             <OurTechnologies />
+            <BlogList />
+
             <FinalCTA />
         </section>
     );
-};
-
+}
