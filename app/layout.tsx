@@ -59,6 +59,10 @@ export const metadata: Metadata = {
         "خرید بیسیم موتورولا",
         "خرید بیسیم",
         "تعمیرات شبکه",
+        "avasertebat",
+        "avaertebatsazan",
+        "ava ertebat sazan",
+        "ava ertebatsazan",
     ],
     authors: [
         {
