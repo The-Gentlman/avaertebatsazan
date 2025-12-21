@@ -1,7 +1,7 @@
 services:
   db:
     container_name: ${DATABASE_CONTAINER_NAME:-database}
-    image: postgres:17-alphin
+    image: postgres:17-alpine
     restart: always
     env_file:
       - .env
