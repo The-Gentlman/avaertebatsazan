@@ -1,31 +1,33 @@
-# Base image with pnpm
-FROM node:23-alpine AS base
-WORKDIR /app
+# ---------- Stage 1: Build ----------
+FROM node:23-alpine AS builder
+WORKDIR /usr/src/app
+
+ENV NODE_NO_WARNINGS=1
+
+RUN apk add --no-cache postgresql-client zip nano
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
-# Install dependencies
-FROM base AS deps
-COPY pnpm-lock.yaml package.json ./
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Build the application
-FROM base AS builder
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-COPY prisma ./prisma
 RUN pnpm build
 
-# Final minimal production image
-FROM base AS runner
-ENV NODE_ENV=production
-WORKDIR /app
+# ---------- Stage 2: Runtime ----------
+FROM node:23-alpine AS runner
+WORKDIR /usr/src/app
 
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./package.json
+# فقط نیازهای ضروری برای اجرای برنامه
+RUN apk add --no-cache postgresql-client zip nano
+
+ENV NODE_NO_WARNINGS=1
+ENV NODE_ENV=production
+ENV PORT=3000
+
+# فقط خروجی build + pkg‌ها و public رو کپی کن
+COPY --from=builder /usr/src/app/public ./public
+COPY --from=builder /usr/src/app/.next/standalone ./
+COPY --from=builder /usr/src/app/.next/static ./.next/static
 
 EXPOSE 3000
-CMD ["pnpm", "start"]
-
+CMD ["node", "server.js"]
