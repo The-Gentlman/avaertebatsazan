@@ -10,7 +10,7 @@ ENV NODE_NO_WARNINGS=1
 
 RUN echo "https://nl.alpinelinux.org/alpine/v3.21/main" > /etc/apk/repositories && \
     echo "https://nl.alpinelinux.org/alpine/v3.21/community" >> /etc/apk/repositories && \
-    apk add --no-cache -v \
+    apk add --no-cache -vv --progress \
     libc6-compat \
     openssl \
     libatomic
