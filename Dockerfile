@@ -8,8 +8,9 @@ WORKDIR /app
 
 ENV NODE_NO_WARNINGS=1
 
-RUN sed -i 's/dl-cdn.alpinelinux.org/mirror.yandex.ru/g' /etc/apk/repositories || true && \
-    apk add --no-cache \
+RUN sed -i 's|https://dl-cdn.alpinelinux.org|http://mirror.iranserver.com|g' /etc/apk/repositories 2>/dev/null || true && \
+    sed -i 's|http://dl-cdn.alpinelinux.org|http://mirror.iranserver.com|g' /etc/apk/repositories 2>/dev/null || true && \
+    apk add --no-cache -v \
     libc6-compat \
     openssl \
     libatomic
