@@ -8,12 +8,14 @@ WORKDIR /app
 
 ENV NODE_NO_WARNINGS=1
 
-RUN apk add --no-cache \
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirror.yandex.ru/g' /etc/apk/repositories || true && \
+    apk add --no-cache \
     libc6-compat \
     openssl \
     libatomic
 
-RUN corepack enable
+    
+RUN npm install -g pnpm
 
 
 # --------------------------------------------------
