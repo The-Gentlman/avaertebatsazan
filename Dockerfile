@@ -8,8 +8,8 @@ WORKDIR /app
 
 ENV NODE_NO_WARNINGS=1
 
-RUN echo "http://mirror.arvancloud.ir/v3.21/main" > /etc/apk/repositories && \
-    echo "http://mirror.arvancloud.ir/v3.21/community" >> /etc/apk/repositories && \
+RUN echo "https://nl.alpinelinux.org/alpine/v3.21/main" > /etc/apk/repositories && \
+    echo "https://nl.alpinelinux.org/alpine/v3.21/community" >> /etc/apk/repositories && \
     apk add --no-cache -v \
     libc6-compat \
     openssl \
