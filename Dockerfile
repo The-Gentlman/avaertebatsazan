@@ -8,14 +8,13 @@ WORKDIR /app
 
 ENV NODE_NO_WARNINGS=1
 
-RUN sed -i 's|https://dl-cdn.alpinelinux.org|http://mirror.iranserver.com|g' /etc/apk/repositories 2>/dev/null || true && \
-    sed -i 's|http://dl-cdn.alpinelinux.org|http://mirror.iranserver.com|g' /etc/apk/repositories 2>/dev/null || true && \
+RUN echo "http://mirror.arvancloud.ir/alpine/latest-stable/main" > /etc/apk/repositories && \
+    echo "http://mirror.arvancloud.ir/alpine/latest-stable/community" >> /etc/apk/repositories && \
     apk add --no-cache -v \
     libc6-compat \
     openssl \
     libatomic
 
-    
 RUN npm install -g pnpm
 
 
