@@ -15,8 +15,8 @@ update:
 	@git pull origin main
 
 migrate:
-	@docker exec -it $(APPLICAION_CONTAINER_NAME) pnpx prisma migrate deploy
-	@docker exec -it $(APPLICAION_CONTAINER_NAME) pnpx prisma generate
+	@docker exec -it $(APPLICAION_CONTAINER_NAME) npx prisma@6.5.0 migrate deploy
+	@docker exec -it $(APPLICAION_CONTAINER_NAME) npx prisma@6.5.0 generate
 
 dev/backup:
 	@bash scripts/db_backup.sh
