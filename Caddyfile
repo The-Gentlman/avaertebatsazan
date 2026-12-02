@@ -1,9 +1,12 @@
-avaertebatsazan.ir {
+# Main website
+www.avaertebatsazan.ir {
     encode zstd gzip
-
     reverse_proxy app:3000
 }
 
-www.avaertebatsazan.ir {
-    redir https://avaertebatsazan.ir{uri} permanent
+# Redirect all other domain variants to the main website
+avaertebatsazan.ir,
+ertebatsazan.com,
+www.ertebatsazan.com {
+    redir https://www.avaertebatsazan.ir{uri} permanent
 }
