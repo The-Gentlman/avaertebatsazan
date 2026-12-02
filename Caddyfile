@@ -1,5 +1,6 @@
 # Main website
 www.avaertebatsazan.ir {
+    tls internal
     encode zstd gzip
     reverse_proxy app:3000
 }
@@ -8,5 +9,6 @@ www.avaertebatsazan.ir {
 avaertebatsazan.ir,
 ertebatsazan.com,
 www.ertebatsazan.com {
+    tls internal
     redir https://www.avaertebatsazan.ir{uri} permanent
 }
