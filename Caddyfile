@@ -1,3 +1,9 @@
-:80 {
+avaertebatsazan.ir {
+    encode zstd gzip
+
     reverse_proxy app:3000
+}
+
+www.avaertebatsazan.ir {
+    redir https://avaertebatsazan.ir{uri} permanent
 }
