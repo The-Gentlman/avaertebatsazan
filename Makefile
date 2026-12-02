@@ -30,6 +30,13 @@ restore:
 	@docker exec -it $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -c "DROP DATABASE IF EXISTS nocodb_meta;"
 	@docker exec -it $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -c "CREATE DATABASE nocodb_meta;"
 
+rd:
+	@docker exec -i $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -d postgres -c "DROP DATABASE IF EXISTS $(DB_NAME) WITH (FORCE);"
+	@docker exec -i $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -d postgres -c "CREATE DATABASE $(DB_NAME);"
+	@cat backup.sql | docker exec -i $(DATABASE_CONTAINER_NAME) pg_restore -U $(DB_USER) -d $(DB_NAME) --no-owner --no-privileges
+	@docker exec -i $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -d postgres -c "DROP DATABASE IF EXISTS nocodb_meta WITH (FORCE);"
+	@docker exec -i $(DATABASE_CONTAINER_NAME) psql -U $(DB_USER) -d postgres -c "CREATE DATABASE nocodb_meta;"
+
 docker/clean:
 	@docker system prune -af --volumes
 
